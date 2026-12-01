@@ -82,13 +82,14 @@ compradores em geral, incluindo pessoas idosas) orientou decisões de design:
 
 ## 5. Contribuição de cada integrante
 
-*Preencher antes de entregar — obrigatório pelo enunciado.*
+> Divisão sugerida pela equipe para esta entrega; ajustar se não refletir o que
+> cada um realmente fez.
 
 | Integrante | Contribuição nesta entrega |
 |---|---|
-| Gabriel Davi Monteiro Pinheiro | |
-| João Pedro Araújo Franca | |
-| Albino de Barros Castro Neto | |
+| Gabriel Davi Monteiro Pinheiro | Construção das telas do Produtor no protótipo (Painel, Cadastrar Produto, Editar Preço/Disponibilidade, Compartilhar no WhatsApp), integração de todas as telas no canvas e publicação/organização do link do protótipo. |
+| João Pedro Araújo Franca | Construção das telas do Comprador (Vitrine com filtro de categorias, Detalhe do Produto) e do diagrama do Mapa de Navegação, incluindo a checagem de que não há telas órfãs nem becos sem saída. |
+| Albino de Barros Castro Neto | Redação do relatório da Entrega 2 (classificação do protótipo, cobertura das user stories de prioridade alta, seção de acessibilidade), organização do repositório no GitHub e revisão final da entrega. |
 
 ## 6. Link do protótipo
 
