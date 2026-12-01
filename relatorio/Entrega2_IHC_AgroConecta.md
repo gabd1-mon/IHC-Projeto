@@ -86,9 +86,9 @@ compradores em geral, incluindo pessoas idosas) orientou decisões de design:
 
 | Integrante | Contribuição nesta entrega |
 |---|---|
-| | |
-| | |
-| | |
+| Gabriel Davi Monteiro Pinheiro | |
+| João Pedro Araújo Franca | |
+| Albino de Barros Castro Neto | |
 
 ## 6. Link do protótipo
 

@@ -42,4 +42,6 @@ cobertura das histórias de usuário, acessibilidade e contribuição da equipe)
 
 ## Equipe
 
-*Preencher com os nomes dos integrantes.*
+- Gabriel Davi Monteiro Pinheiro
+- João Pedro Araújo Franca
+- Albino de Barros Castro Neto
