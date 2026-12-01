@@ -32,13 +32,15 @@ runtime da plataforma, então não roda como site estático neste repositório):
 
 ## Relatório
 
-O relatório da Entrega 2 (tipo de protótipo e justificativa, mapa de navegação,
-cobertura das histórias de usuário, acessibilidade e contribuição da equipe) está em
-[`relatorio/Entrega2_IHC_AgroConecta.md`](./relatorio/Entrega2_IHC_AgroConecta.md).
+O relatório único, combinando a Entrega 1 (Design Thinking: Empatia, Definição e
+Ideação) e a Entrega 2 (Prototipação: tipo de protótipo e justificativa, mapa de
+navegação, cobertura das histórias de usuário, acessibilidade e contribuição da
+equipe), está em
+[`relatorio/Relatorio_IHC_AgroConecta_Completo.md`](./relatorio/Relatorio_IHC_AgroConecta_Completo.md).
 
-> O relatório da Entrega 1 (Design Thinking) deve ser adicionado a este repositório
-> e combinado com o da Entrega 2 em um único documento, conforme exigido pelo
-> enunciado.
+> Alguns campos do texto original da Entrega 1 (nome do professor, datas e dados a
+> confirmar) seguem marcados entre colchetes `[PREENCHER]`/`[CONFIRMAR]` — revisem
+> antes de submeter.
 
 ## Equipe
 
