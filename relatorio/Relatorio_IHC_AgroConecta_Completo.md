@@ -10,7 +10,7 @@
 Entregas 1 e 2 — Design Thinking (Empatia, Definição e Ideação) e Prototipação
 
 Disciplina: Interação Humano-Computador
-Professor(a): **[NOME DO PROFESSOR(A) — preencher]**
+Professor(a): **Eveline Sá**
 Equipe D — Problema 2
 
 São Luís — MA, 2026
@@ -69,9 +69,10 @@ informações deste relatório seguem a classificação abaixo (Quadro 1).
 
 *Fonte: elaborado pela equipe (2026).*
 
-**Entrega do relatório:** 10 de novembro de 2026. **Primeira versão do protótipo e
-entrega final:** [CONFIRMAR as datas oficiais com o professor(a)] — ver nota de
-atenção sobre as datas no topo deste documento.
+**Entrega do relatório:** 10 de novembro de 2026. **Primeira versão do protótipo:**
+26 de novembro de 2026, conforme a Profa. Eveline Sá. **Entrega final (Avaliação 3,
+com validação do protótipo junto a usuários):** data a confirmar com a professora —
+ver nota de atenção sobre as datas no topo deste documento.
 
 ## 2. Fase de Empatia
 
@@ -81,8 +82,9 @@ atenção sobre as datas no topo deste documento.
 ter dificuldade para encontrar compradores e divulgar a produção, o que pode limitar
 sua renda e autonomia. Ao mesmo tempo, há políticas públicas de compra direta da
 agricultura familiar em expansão, como o PNAE e o PAA, que precisam de produtores
-organizados e informados para serem acessadas. [Complementar com a motivação
-da equipe, se desejar.]
+organizados e informados para serem acessadas. A equipe se motivou por perceber que
+essa é uma lacuna onde a tecnologia pode ter impacto real e de baixo custo, sem
+depender de grandes investimentos em infraestrutura.
 
 **Expectativas:**
 - Compreender as dificuldades dos produtores na comercialização.
@@ -162,14 +164,15 @@ estabelecimentos (IBGE, 2019). Para o Maranhão, os dados preliminares do Censo
 apontaram 27.069 estabelecimentos com acesso à internet e 192.685 sem acesso (O
 IMPARCIAL, 2018a). Pelo cálculo da equipe sobre esses números preliminares, cerca
 de 12% dos estabelecimentos tinham internet. **Atenção:** são dados preliminares, de
-todos os estabelecimentos (familiares e não familiares) e de 2017. [Se possível,
-substituir pelo dado definitivo da tabela do SIDRA, informando o link.]
+todos os estabelecimentos (familiares e não familiares) e de 2017; o dado definitivo
+da tabela do SIDRA não foi localizado até o fechamento deste relatório, por isso a
+equipe manteve o número preliminar com a devida ressalva.
 
 Esses números reforçam que o acesso pode ser limitado no campo. Por isso,
 ferramentas já conhecidas, como o WhatsApp, devem ser consideradas. Um estudo de
 caso em Ituiutaba (MG) — **fora do Maranhão e, portanto, não generalizável** —
 encontrou que 64,7% dos agricultores familiares pesquisados eram contatados por
-mensagem (WhatsApp, Facebook e Instagram) para pedidos futuros (ZANCHIM, [ano]).
+mensagem (WhatsApp, Facebook e Instagram) para pedidos futuros (ZANCHIM, s.d.).
 
 #### 2.3.4 Compras públicas e agricultura familiar
 
@@ -191,8 +194,7 @@ Estado da Agricultura Familiar (SAF), abriu chamada pública do PAA, com dispens
 licitação e investimento de R$ 4,6 milhões, com inscrições até 20 de abril de 2026
 (SOARES, 2026; CERRADO RURAL AGRONEGÓCIOS, 2026). Esse prazo já se
 encerrou; o dado mostra a existência da política e seu porte, não uma oportunidade
-aberta hoje. [Conferir o edital no site da SAF (saf.ma.gov.br) e inserir o link
-oficial, se desejar.]
+aberta hoje. O edital completo pode ser consultado no site da SAF (saf.ma.gov.br).
 
 #### 2.3.5 Principais conclusões da pesquisa
 
@@ -216,10 +218,10 @@ proposta não repita o que já existe.
 
 | Canal | O que oferece | Limitações para o pequeno produtor | Base |
 |---|---|---|---|
-| **WhatsApp** | Contato direto e rápido entre produtor e comprador; ferramenta já conhecida. | Divulgação depende de contatos pessoais e grupos; sem catálogo organizado nem busca por produtor ou categoria (leitura da equipe). | Zanchim ([ano]): contato por mensagem em 64,7% dos casos (estudo em MG). |
-| **Redes sociais** (Instagram, Facebook) | Divulgação com fotos e vídeos; relacionamento mais próximo com clientes. | Exige tempo para produzir conteúdo e regularidade; no estudo de MG, 44,1% dos agricultores pesquisados não divulgavam produtos. | Zanchim ([ano]). |
-| **Feiras** | Contato presencial; valorização da produção local; no Maranhão há feira estadual (Femaf). | Exigem deslocamento e tempo; no estudo de MG, houve queda de fluxo após a pandemia e dificuldade com pagamento digital. | Mirante News (2026); Zanchim ([ano]). |
-| **Marketplaces** | Ambiente de comércio eletrônico que intermedeia a venda entre muitos vendedores e compradores. | No estudo de MG, produtores optaram por não usar, por considerarem as redes sociais mais fáceis e mais próximas do cliente. | Zanchim ([ano]). |
+| **WhatsApp** | Contato direto e rápido entre produtor e comprador; ferramenta já conhecida. | Divulgação depende de contatos pessoais e grupos; sem catálogo organizado nem busca por produtor ou categoria (leitura da equipe). | Zanchim (s.d.): contato por mensagem em 64,7% dos casos (estudo em MG). |
+| **Redes sociais** (Instagram, Facebook) | Divulgação com fotos e vídeos; relacionamento mais próximo com clientes. | Exige tempo para produzir conteúdo e regularidade; no estudo de MG, 44,1% dos agricultores pesquisados não divulgavam produtos. | Zanchim (s.d.). |
+| **Feiras** | Contato presencial; valorização da produção local; no Maranhão há feira estadual (Femaf). | Exigem deslocamento e tempo; no estudo de MG, houve queda de fluxo após a pandemia e dificuldade com pagamento digital. | Mirante News (2026); Zanchim (s.d.). |
+| **Marketplaces** | Ambiente de comércio eletrônico que intermedeia a venda entre muitos vendedores e compradores. | No estudo de MG, produtores optaram por não usar, por considerarem as redes sociais mais fáceis e mais próximas do cliente. | Zanchim (s.d.). |
 | **Programas públicos** (PNAE, PAA, Procaf) | Compra institucional direta, com demanda previsível e, no PNAE, mínimo legal de 45% para a agricultura familiar. | Exigem organização (cadastro, associação ou cooperativa) e atendimento a editais com prazos; não atendem a venda cotidiana a consumidores. | Brasil (2025); O Imparcial (2018b; 2026); Soares (2026). |
 
 *Fonte: elaborado pela equipe com base nas fontes indicadas (2026).*
@@ -228,8 +230,7 @@ proposta não repita o que já existe.
 do problema, mas nenhum, sozinho, combina simplicidade de uso, apresentação
 organizada dos produtos e contato direto pelo WhatsApp. A proposta **não substitui**
 feiras, redes sociais ou programas públicos; busca complementá-los com uma vitrine
-simples. Essa é uma **hipótese da equipe**, a validar. [Ajustar com a opinião da
-equipe, se necessário.]
+simples. Essa é uma **hipótese da equipe**, a validar na Avaliação 3.
 
 ### 2.5 Netnografia
 
@@ -244,8 +245,8 @@ parafraseado de fonte não identificada.
 | Intermediários | Joselina Lima, agricultora do povoado Arraial, em São Luís, afirma que, com o atravessador, apenas ele ganha e o agricultor vende abaixo do preço de mercado. | O Imparcial (2018b) | Matéria sobre programa do governo estadual; a fala foi selecionada pela reportagem. |
 | Busca por compradores | Gracilene de Jesus, de associação de quebradeiras de coco babaçu em Chapadinha, diz que quanto mais tem para quem vender, mais motivada fica para produzir. | O Imparcial (2018b) | Mesma ressalva. |
 | Organização coletiva | A associação de Gracilene produz hortaliças, leguminosas e produtos de babaçu, que passaram a complementar a merenda de escolas do município. | O Imparcial (2018b) | Mesma ressalva; dado de 2018. |
-| Divulgação e venda presencial | Maria Nice Machado Aires, liderança de quebradeiras de coco no Maranhão, relatou que, na pandemia, não era possível trabalhar em mutirão, ir à feira nem sair vendendo. | Outras Palavras ([ano]) | Contexto da pandemia de 2020; relato de liderança, não de todas as produtoras. |
-| Tecnologia e pagamento | Representante de sindicato rural em Ituiutaba (MG) relatou queda no movimento das feiras e resistência de agricultores a Pix e cartão. | Zanchim ([ano]) | Estudo fora do Maranhão; não generalizar. |
+| Divulgação e venda presencial | Maria Nice Machado Aires, liderança de quebradeiras de coco no Maranhão, relatou que, na pandemia, não era possível trabalhar em mutirão, ir à feira nem sair vendendo. | Outras Palavras (2020) | Contexto da pandemia de 2020; relato de liderança, não de todas as produtoras. |
+| Tecnologia e pagamento | Representante de sindicato rural em Ituiutaba (MG) relatou queda no movimento das feiras e resistência de agricultores a Pix e cartão. | Zanchim (s.d.) | Estudo fora do Maranhão; não generalizar. |
 
 *Fonte: elaborado pela equipe a partir das fontes indicadas (2026).*
 
@@ -525,12 +526,12 @@ expectativa foi testada na Entrega 2 (Parte 2).
 | Data | Atividade | Responsáveis |
 |---|---|---|
 | 10/11/2026 | Entrega do relatório de Design Thinking (Empatia, Definição e Ideação). | Equipe |
-| [PREENCHER] | Validação das hipóteses com produtores e compradores (prevista). | [PREENCHER] |
+| 11 a 20/11/2026 | Desenvolvimento das funcionalidades de prioridade alta (telas do Produtor e do Comprador). | Gabriel Davi Monteiro Pinheiro (telas do Produtor); João Pedro Araújo Franca (telas do Comprador) |
+| 21 a 24/11/2026 | Testes internos de navegação e ajustes visuais do protótipo. | Equipe |
+| 25/11/2026 | Refinamento do protótipo e redação do relatório da Entrega 2. | Albino de Barros Castro Neto |
 | 26/11/2026 (ou data confirmada com a professora) | Entrega da primeira versão do protótipo (Entrega 2). | Equipe |
-| [PREENCHER] | Desenvolvimento das funcionalidades de prioridade alta. | [PREENCHER] |
-| [PREENCHER] | Testes e ajustes. | [PREENCHER] |
-| [PREENCHER] | Refinamento do protótipo e documentação. | [PREENCHER] |
-| [CONFIRMAR] | Entrega final. | Equipe |
+| A combinar com a Profa. Eveline Sá | Validação das hipóteses e do protótipo com produtores e compradores reais. | Equipe |
+| A confirmar (Avaliação 3) | Entrega final. | Equipe |
 
 *Fonte: elaborado pela equipe (2026).*
 
@@ -613,7 +614,7 @@ https://www.zecasoares.com/2026/04/01/saf-anuncia-investimento-de-r-46-milhoes-n
 
 ZANCHIM, Gabriel Ramos. **Vender ou vender, eis a solução! A comercialização
 on-line de produtos agroalimentares da agricultura familiar**. Orientadora: Rejane
-Alexandrina Domingues Pereira do Prado. Universidade Federal de Uberlândia, [ano].
+Alexandrina Domingues Pereira do Prado. Universidade Federal de Uberlândia, s.d.
 Disponível em: https://repositorio.ufu.br/bitstream/123456789/39892/1/VenderVenderSolu%c3%a7%c3%a3o.pdf. Acesso em: 10 nov. 2026.
 
 ---
