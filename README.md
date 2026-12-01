@@ -38,9 +38,17 @@ navegação, cobertura das histórias de usuário, acessibilidade e contribuiç�
 equipe), está em
 [`relatorio/Relatorio_IHC_AgroConecta_Completo.md`](./relatorio/Relatorio_IHC_AgroConecta_Completo.md).
 
-> Alguns campos do texto original da Entrega 1 (nome do professor, datas e dados a
-> confirmar) seguem marcados entre colchetes `[PREENCHER]`/`[CONFIRMAR]` — revisem
-> antes de submeter.
+## Apresentação
+
+Slides da apresentação (dividida em 3 partes, uma por integrante):
+
+**Link dos slides:** https://claude.ai/artifact/TCypvWEk2UTz6GEfVSNTjp
+
+> O link é privado por padrão. Para os colegas e a professora acessarem, compartilhe pelo
+> menu "Share" da própria página do slide.
+
+O roteiro de fala de cada parte está em
+[`relatorio/Falas_Apresentacao.md`](./relatorio/Falas_Apresentacao.md).
 
 ## Equipe
 
