@@ -5,8 +5,8 @@ Problema 2: **Comercialização da produção da agricultura familiar**.
 
 Este documento consolida os requisitos do AgroConecta a partir do que foi levantado nas
 fases de Design Thinking (Entrega 1) e refinado durante a Prototipação (Entrega 2),
-incluindo as novas funcionalidades adicionadas ao protótipo: **carrinho de compras** e
-**favoritos**.
+incluindo as funcionalidades adicionadas ao protótipo: **carrinho de compras**,
+**favoritos** e **acessibilidade**.
 
 ## 1. Visão geral
 
@@ -31,10 +31,10 @@ Todos os requisitos — funcionais e não funcionais — reunidos em uma única 
 | RF02 | Funcional | O produtor deve poder compartilhar seus produtos pelo WhatsApp | US02 | Implementado |
 | RF03 | Funcional | O comprador deve poder visualizar produtos e filtrar por categoria | US03 | Implementado |
 | RF04 | Funcional | O produtor deve poder atualizar preço e disponibilidade rapidamente | US04 | Implementado |
-| RF05 | Funcional | O comprador deve poder adicionar produtos a um **carrinho de compras**, ajustar quantidades, remover itens e ver o total | US05 (novo) | Implementado |
-| RF06 | Funcional | O comprador deve poder finalizar o pedido do carrinho, combinando a entrega com os produtores pelo WhatsApp | US05 (novo) | Implementado (simulado) |
-| RF07 | Funcional | O comprador deve poder marcar e desmarcar produtos como **favoritos**, e filtrar a vitrine apenas pelos favoritos | US06 (novo) | Implementado |
-| RF08 | Funcional | O sistema deve indicar visualmente quando um produto foi adicionado ao carrinho ou aos favoritos | US05/US06 (novo) | Implementado |
+| RF05 | Funcional | O comprador deve poder adicionar produtos a um **carrinho de compras**, ajustar quantidades, remover itens e ver o total | US05 | Implementado |
+| RF06 | Funcional | O comprador deve poder finalizar o pedido do carrinho, combinando a entrega com os produtores pelo WhatsApp | US05 | Implementado (simulado) |
+| RF07 | Funcional | O comprador deve poder marcar e desmarcar produtos como **favoritos**, e filtrar a vitrine apenas pelos favoritos | US06 | Implementado |
+| RF08 | Funcional | O sistema deve indicar visualmente quando um produto foi adicionado ao carrinho ou aos favoritos | US05/US06 | Implementado |
 | RNF01 | Não funcional | Linguagem simples e direta, sem termos técnicos, considerando o baixo letramento digital do público | — | Implementado |
 | RNF02 | Não funcional | Alvos de toque de no mínimo 44px, para uso confortável em celular por qualquer idade | — | Implementado |
 | RNF03 | Não funcional | Contraste de cores adequado (mínimo 4,5:1 para texto comum) | — | Implementado |
@@ -42,22 +42,6 @@ Todos os requisitos — funcionais e não funcionais — reunidos em uma única 
 | RNF05 | Não funcional | O app não deve exigir cadastro complexo nem dependência de conexão de dados constante para o produtor divulgar produtos | — | Implementado |
 | RNF06 | Não funcional | O protótipo não persiste dados entre sessões nem depende de banco de dados ou servidor (autorizado pelo enunciado da disciplina) | — | Implementado |
 | RNF07 | Não funcional | O app deve ter um local único e visível de configurações de acessibilidade: aumentar tamanho do texto, alto contraste, leitura em voz alta (compatível com leitores de tela) e linguagem simples | — | Implementado (nesta tela) |
-
-### Novas funcionalidades desta rodada
-
-- **Carrinho de compras (RF05–RF06):** o comprador acumula produtos de diferentes
-  produtores no carrinho, ajusta a quantidade de cada item, vê o subtotal por produto e o
-  total geral, e finaliza o pedido — que, fiel ao conceito do AgroConecta, não processa
-  pagamento no app: apenas prepara o contato com cada produtor pelo WhatsApp para combinar
-  entrega e pagamento.
-- **Favoritos (RF07–RF08):** pensada para compradores que compram dos mesmos produtores
-  com frequência, permite marcar produtos com um ícone de coração na Vitrine e no Detalhe
-  do Produto, e filtrar a lista só pelos favoritos — reduzindo o tempo de busca em visitas
-  recorrentes.
-
-Essas duas funcionalidades foram escolhidas porque aprofundam a jornada do **comprador**
-(US03), que na Entrega 2 cobria apenas visualização — sem elas, o comprador via os produtos
-mas não tinha como reuni-los numa compra única nem voltar rápido aos que mais usa.
 
 > A tela "Acessibilidade" do protótipo (acessível pelo ícone no cabeçalho da Tela
 > Inicial, da Vitrine e do Painel do Produtor) já tem os 4 controles funcionando de
@@ -84,7 +68,96 @@ mas não tinha como reuni-los numa compra única nem voltar rápido aos que mais
 - Pagamento online está fora do escopo: a proposta do AgroConecta é aproximar produtor e
   comprador, não processar transações financeiras.
 
-## 5. Rastreabilidade
+## 5. Como usar o sistema (fluxo de telas)
+
+A navegação parte sempre da **Tela Inicial**, onde a pessoa escolhe se é Produtor ou
+Comprador. A partir daí, o app segue dois fluxos independentes — resumidos no diagrama
+abaixo e detalhados, tela a tela com prints do protótipo, nas seções seguintes.
+
+```
+                    Tela Inicial
+                (escolher perfil)
+                 /              \
+        Sou Produtor          Sou Comprador
+             |                      |
+     Painel do Produtor         Vitrine de Produtos
+      /      |       \              |       \
+ Cadastrar Editar  Compartilhar  Detalhe   (favoritos/filtro
+ Produto   Preço    no WhatsApp  do Produto  por categoria)
+                                      |
+                                 Adicionar ao Carrinho
+                                      |
+                              Carrinho de Compras
+                                      |
+                         Finalizar pedido pelo WhatsApp
+```
+
+(O mapa de navegação completo, em diagrama, está em `MapaNavegacao.dc.html`.)
+
+### 5.1 Tela Inicial
+
+![Tela Inicial](imagens/01-main.png)
+
+A pessoa abre o app e escolhe um dos dois perfis — **Sou Produtor** ou **Sou
+Comprador** — ou acessa a tela de **Acessibilidade** pelo link no rodapé.
+
+### 5.2 Fluxo do Comprador
+
+**Vitrine de Produtos** — tela inicial do comprador. Lista todos os produtos
+disponíveis, com busca por categoria (Verduras, Frutas, Raízes, Derivados), o ícone de
+carrinho (com contador de itens) e o coração de favoritos em cada produto.
+
+![Vitrine de Produtos](imagens/02-vitrine.png)
+
+**Detalhe do Produto** — aberta pelo botão "Ver" de qualquer item. Mostra descrição,
+preço, categoria e dois botões de ação: **Adicionar ao carrinho** ou **Falar com o
+produtor** (abre o WhatsApp).
+
+![Detalhe do Produto](imagens/03-detalhe-produto.png)
+
+**Carrinho de Compras** — aberta pelo ícone do carrinho no cabeçalho da Vitrine. Permite
+ajustar a quantidade de cada item (+/−), remover produtos, ver o subtotal por item e o
+total geral, e finalizar o pedido, que abre uma conversa de WhatsApp com cada produtor
+para combinar entrega e pagamento (o app não processa pagamento).
+
+![Carrinho de Compras](imagens/04-carrinho.png)
+
+### 5.3 Fluxo do Produtor
+
+**Painel do Produtor** — tela inicial do produtor, com a lista de produtos já
+cadastrados, um interruptor rápido de "Disponível/Indisponível" em cada um, e os botões
+**Editar** e **Compartilhar** por produto, além do botão **Cadastrar novo produto** no
+topo.
+
+![Painel do Produtor](imagens/05-painel-produtor.png)
+
+**Cadastrar Produto** — formulário para adicionar um novo produto: foto, nome,
+categoria, preço, unidade, descrição e disponibilidade.
+
+![Cadastrar Produto](imagens/08-cadastrar-produto.png)
+
+**Editar Preço/Disponibilidade** — aberta pelo botão "Editar" de um produto já
+cadastrado. Permite atualizar rapidamente preço, unidade e se o produto está disponível
+para venda.
+
+![Editar Produto](imagens/06-editar-produto.png)
+
+**Compartilhar no WhatsApp** — aberta pelo botão "Compartilhar". Mostra uma
+pré-visualização da mensagem (nome, preço e link do produto) e o destino do envio
+(grupo de clientes, status do WhatsApp ou um contato específico).
+
+![Compartilhar no WhatsApp](imagens/07-compartilhar-whatsapp.png)
+
+### 5.4 Acessibilidade
+
+Acessível pelo ícone de acessibilidade no cabeçalho da Tela Inicial, da Vitrine e do
+Painel do Produtor. Reúne em um único lugar as 4 opções descritas no RNF07 — aumentar
+texto, alto contraste, leitura em voz alta e linguagem simples — todas funcionando de
+verdade dentro desta tela (veja o quadro na seção 3).
+
+![Tela de Acessibilidade](imagens/09-acessibilidade.png)
+
+## 6. Rastreabilidade
 
 | História de usuário | Onde está no protótipo |
 |---|---|
@@ -92,11 +165,11 @@ mas não tinha como reuni-los numa compra única nem voltar rápido aos que mais
 | US02 — Produtor compartilha pelo WhatsApp | Tela "Compartilhar no WhatsApp" |
 | US03 — Comprador visualiza produtos e categorias | Telas "Vitrine" e "Detalhe do Produto" |
 | US04 — Produtor atualiza preço/disponibilidade | Tela "Editar Preço/Disponibilidade" |
-| US05 — Comprador usa o carrinho de compras (novo) | Telas "Vitrine", "Detalhe do Produto" (botão Adicionar ao carrinho) e "Carrinho de Compras" |
-| US06 — Comprador marca favoritos (novo) | Telas "Vitrine" (chip Favoritos + ícone de coração) e "Detalhe do Produto" |
-| RNF07 — Acessibilidade (novo) | Tela "Acessibilidade" (4 controles) e botões de texto maior/alto contraste em Vitrine, Painel do Produtor, Detalhe do Produto e Carrinho |
+| US05 — Comprador usa o carrinho de compras | Telas "Vitrine", "Detalhe do Produto" (botão Adicionar ao carrinho) e "Carrinho de Compras" |
+| US06 — Comprador marca favoritos | Telas "Vitrine" (chip Favoritos + ícone de coração) e "Detalhe do Produto" |
+| RNF07 — Acessibilidade | Tela "Acessibilidade" (4 controles) e botões de texto maior/alto contraste em Vitrine, Painel do Produtor, Detalhe do Produto e Carrinho |
 
-## 6. Próximos passos
+## 7. Próximos passos
 
 - Validar o carrinho e os favoritos com produtores e compradores reais.
 - Avaliar, na Avaliação 3, se o carrinho deve enviar um pedido por produtor (já que a

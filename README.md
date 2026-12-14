@@ -32,21 +32,12 @@ runtime da plataforma, então não roda como site estático neste repositório):
 | Acessibilidade (local das opções) | `Acessibilidade.dc.html` | RNF07 (novo) |
 | Mapa de Navegação (diagrama) | `MapaNavegacao.dc.html` | — |
 
-Novidades desta rodada: **carrinho de compras** (US05 — ajustar quantidade, remover
-item, ver total e finalizar pedido pelo WhatsApp), **favoritos** (US06 — marcar
-produtos com ❤ na Vitrine e no Detalhe do Produto, e filtrar a vitrine só pelos
-favoritos) e uma tela de **Acessibilidade** (ícone no cabeçalho da Tela Inicial, da
-Vitrine e do Painel do Produtor) com 4 opções que já funcionam de verdade *dentro
-dela*: aumentar o texto, alto contraste, linguagem simples (troca as descrições por
-versões mais curtas) e leitura em voz alta (avisa que a tela seria lida pelo leitor de
-tela do aparelho). Os mesmos botões de "Texto maior" e "Alto contraste" (abaixo do
-cabeçalho) também já funcionam na Vitrine, no Painel do Produtor, no Detalhe do
-Produto e no Carrinho de Compras.
-
 ## Documento de Requisitos
 
-Requisitos funcionais e não funcionais, com rastreabilidade por história de usuário
-(incluindo as novas US05 e US06), em
+Requisitos funcionais e não funcionais (incluindo US05, US06 e RNF07) em uma única
+tabela, com rastreabilidade por história de usuário e, principalmente, um passo a passo
+de **como usar o sistema** — o fluxo de telas do Produtor e do Comprador, cada uma com
+print do protótipo — em
 [`relatorio/Documento_de_Requisitos.md`](./relatorio/Documento_de_Requisitos.md).
 
 ## Relatório
