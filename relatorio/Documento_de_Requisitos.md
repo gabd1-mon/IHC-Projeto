@@ -23,25 +23,30 @@ categorias, carrinho e favoritos pelo lado do comprador.
 
 ## 3. Requisitos
 
-Todos os requisitos — funcionais e não funcionais — reunidos em uma única tabela:
+### 3.1 Requisitos funcionais (RF)
 
-| Código | Tipo | Requisito | História de usuário | Status |
-|---|---|---|---|---|
-| RF01 | Funcional | O produtor deve poder cadastrar um produto (nome, categoria, preço, unidade, descrição, disponibilidade) | US01 | Implementado |
-| RF02 | Funcional | O produtor deve poder compartilhar seus produtos pelo WhatsApp | US02 | Implementado |
-| RF03 | Funcional | O comprador deve poder visualizar produtos e filtrar por categoria | US03 | Implementado |
-| RF04 | Funcional | O produtor deve poder atualizar preço e disponibilidade rapidamente | US04 | Implementado |
-| RF05 | Funcional | O comprador deve poder adicionar produtos a um **carrinho de compras**, ajustar quantidades, remover itens e ver o total | US05 | Implementado |
-| RF06 | Funcional | O comprador deve poder finalizar o pedido do carrinho, combinando a entrega com os produtores pelo WhatsApp | US05 | Implementado (simulado) |
-| RF07 | Funcional | O comprador deve poder marcar e desmarcar produtos como **favoritos**, e filtrar a vitrine apenas pelos favoritos | US06 | Implementado |
-| RF08 | Funcional | O sistema deve indicar visualmente quando um produto foi adicionado ao carrinho ou aos favoritos | US05/US06 | Implementado |
-| RNF01 | Não funcional | Linguagem simples e direta, sem termos técnicos, considerando o baixo letramento digital do público | — | Implementado |
-| RNF02 | Não funcional | Alvos de toque de no mínimo 44px, para uso confortável em celular por qualquer idade | — | Implementado |
-| RNF03 | Não funcional | Contraste de cores adequado (mínimo 4,5:1 para texto comum) | — | Implementado |
-| RNF04 | Não funcional | Categorias e status nunca dependem só da cor — sempre com ícone e texto | — | Implementado |
-| RNF05 | Não funcional | O app não deve exigir cadastro complexo nem dependência de conexão de dados constante para o produtor divulgar produtos | — | Implementado |
-| RNF06 | Não funcional | O protótipo não persiste dados entre sessões nem depende de banco de dados ou servidor (autorizado pelo enunciado da disciplina) | — | Implementado |
-| RNF07 | Não funcional | O app deve ter um local único e visível de configurações de acessibilidade: aumentar tamanho do texto, alto contraste, leitura em voz alta (compatível com leitores de tela) e linguagem simples | — | Implementado (nesta tela) |
+| Código | Requisito | História de usuário | Status |
+|---|---|---|---|
+| RF01 | O produtor deve poder cadastrar um produto (nome, categoria, preço, unidade, descrição, disponibilidade) | US01 | Implementado |
+| RF02 | O produtor deve poder compartilhar seus produtos pelo WhatsApp | US02 | Implementado |
+| RF03 | O comprador deve poder visualizar produtos e filtrar por categoria | US03 | Implementado |
+| RF04 | O produtor deve poder atualizar preço e disponibilidade rapidamente | US04 | Implementado |
+| RF05 | O comprador deve poder adicionar produtos a um **carrinho de compras**, ajustar quantidades, remover itens e ver o total | US05 | Implementado |
+| RF06 | O comprador deve poder finalizar o pedido do carrinho, combinando a entrega com os produtores pelo WhatsApp | US05 | Implementado (simulado) |
+| RF07 | O comprador deve poder marcar e desmarcar produtos como **favoritos**, e filtrar a vitrine apenas pelos favoritos | US06 | Implementado |
+| RF08 | O sistema deve indicar visualmente quando um produto foi adicionado ao carrinho ou aos favoritos | US05/US06 | Implementado |
+
+### 3.2 Requisitos não funcionais (RNF)
+
+| Código | Requisito | Status |
+|---|---|---|
+| RNF01 | Linguagem simples e direta, sem termos técnicos, considerando o baixo letramento digital do público | Implementado |
+| RNF02 | Alvos de toque de no mínimo 44px, para uso confortável em celular por qualquer idade | Implementado |
+| RNF03 | Contraste de cores adequado (mínimo 4,5:1 para texto comum) | Implementado |
+| RNF04 | Categorias e status nunca dependem só da cor — sempre com ícone e texto | Implementado |
+| RNF05 | O app não deve exigir cadastro complexo nem dependência de conexão de dados constante para o produtor divulgar produtos | Implementado |
+| RNF06 | O protótipo não persiste dados entre sessões nem depende de banco de dados ou servidor (autorizado pelo enunciado da disciplina) | Implementado |
+| RNF07 | O app deve ter um local único e visível de configurações de acessibilidade: aumentar tamanho do texto, alto contraste, leitura em voz alta (compatível com leitores de tela) e linguagem simples | Implementado (nesta tela) |
 
 > A tela "Acessibilidade" do protótipo (acessível pelo ícone no cabeçalho da Tela
 > Inicial, da Vitrine e do Painel do Produtor) já tem os 4 controles funcionando de
@@ -153,7 +158,7 @@ pré-visualização da mensagem (nome, preço e link do produto) e o destino do 
 Acessível pelo ícone de acessibilidade no cabeçalho da Tela Inicial, da Vitrine e do
 Painel do Produtor. Reúne em um único lugar as 4 opções descritas no RNF07 — aumentar
 texto, alto contraste, leitura em voz alta e linguagem simples — todas funcionando de
-verdade dentro desta tela (veja o quadro na seção 3).
+verdade dentro desta tela (veja a tabela de RNF na seção 3.2).
 
 ![Tela de Acessibilidade](imagens/09-acessibilidade.png)
 
