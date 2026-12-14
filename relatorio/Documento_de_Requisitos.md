@@ -69,9 +69,12 @@ mas não tinha como reuni-los numa compra única nem voltar rápido aos que mais
 > troca as descrições por versões mais curtas, e "Leitura em voz alta" mostra um aviso
 > confirmando que a tela seria lida por um leitor de tela do aparelho (a leitura em si
 > depende do sistema operacional, não do protótipo). A limitação é de arquitetura, não de
-> escopo: cada tela do protótipo guarda seu próprio estado, então aplicar esse mesmo
-> ajuste às outras telas (Vitrine, Painel do Produtor etc.) exigiria unificá-las num só
-> fluxo com estado compartilhado — ficou registrado como próximo passo.
+> escopo: cada tela do protótipo guarda seu próprio estado, então levar o mesmo ajuste a
+> outra tela significa implementá-lo de novo, localmente, nela. Isso já foi feito na
+> **Vitrine** (`CompradorHome.dc.html`), que ganhou os botões "Texto maior" e "Alto
+> contraste" logo abaixo do cabeçalho, com efeito real sobre os cards de produto, chips
+> de categoria e textos da tela. As demais telas (Painel do Produtor, Detalhe do
+> Produto, Carrinho) ainda não têm os botões — ficou registrado como próximo passo.
 
 ## 5. Escopo e limitações do protótipo
 
@@ -93,12 +96,13 @@ mas não tinha como reuni-los numa compra única nem voltar rápido aos que mais
 | US04 — Produtor atualiza preço/disponibilidade | Tela "Editar Preço/Disponibilidade" |
 | US05 — Comprador usa o carrinho de compras (novo) | Telas "Vitrine", "Detalhe do Produto" (botão Adicionar ao carrinho) e "Carrinho de Compras" |
 | US06 — Comprador marca favoritos (novo) | Telas "Vitrine" (chip Favoritos + ícone de coração) e "Detalhe do Produto" |
+| RNF07 — Acessibilidade (novo) | Tela "Acessibilidade" (4 controles) e Vitrine (texto maior + alto contraste) |
 
 ## 7. Próximos passos
 
 - Validar o carrinho e os favoritos com produtores e compradores reais.
 - Avaliar, na Avaliação 3, se o carrinho deve enviar um pedido por produtor (já que a
   entrega é combinada individualmente) em vez de um único pedido consolidado.
-- Levar o alto contraste e o texto maior da tela de Acessibilidade para o app inteiro
-  (hoje funcionam só dentro dela, por causa de como as telas do protótipo guardam estado
-  separadamente).
+- Levar o alto contraste e o texto maior também para o Painel do Produtor, o Detalhe do
+  Produto e o Carrinho (hoje só a Acessibilidade e a Vitrine têm os botões, porque cada
+  tela do protótipo guarda seu próprio estado).

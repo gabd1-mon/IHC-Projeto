@@ -39,8 +39,10 @@ favoritos) e uma tela de **Acessibilidade** (ícone no cabeçalho da Tela Inicia
 Vitrine e do Painel do Produtor) com 4 opções que já funcionam de verdade *dentro
 dela*: aumentar o texto, alto contraste, linguagem simples (troca as descrições por
 versões mais curtas) e leitura em voz alta (avisa que a tela seria lida pelo leitor de
-tela do aparelho). Levar esse ajuste para as outras telas fica para uma próxima
-iteração.
+tela do aparelho). A Vitrine já ganhou os mesmos botões de "Texto maior" e "Alto
+contraste" (abaixo do cabeçalho), com efeito real nos cards de produto e nas
+categorias; levar isso para o Painel do Produtor, o Detalhe do Produto e o Carrinho
+fica para uma próxima iteração.
 
 ## Documento de Requisitos
 

@@ -14,14 +14,15 @@
   .chip { padding: 8px 14px; border-radius: 20px; font-size: 13px; font-weight: 700; white-space: nowrap; border: 1px solid #D9E3D3; cursor: pointer; font-family: inherit; }
   .card { display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid #E7E2D6; border-radius: 14px; background: #fff; }
   .fav-btn { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; flex-shrink: 0; border: none; background: transparent; cursor: pointer; padding: 0; }
+  .a11y-btn { display: flex; align-items: center; gap: 4px; padding: 6px 10px; border-radius: 16px; font-size: 12px; font-weight: 700; border: 1px solid #D9E3D3; background: #fff; cursor: pointer; font-family: inherit; white-space: nowrap; }
 </style>
 </helmet>
-<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FAF8F3; display: flex; flex-direction: column">
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: {{bg}}; display: flex; flex-direction: column">
   <div style="display: flex; align-items: center; gap: 12px; padding: 18px 20px 14px; background: #2F6B3C; flex-shrink: 0">
     <a href="Main.dc.html" aria-label="Voltar para a tela inicial" style="display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; flex-shrink: 0">
       <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M15 18L9 12L15 6" stroke="#FAF8F3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>
-    <div style="font-size: 19px; font-weight: 700; color: #FAF8F3; flex: 1">Vitrine de Produtos</div>
+    <div style="font-size: {{titleSize}}px; font-weight: 700; color: #FAF8F3; flex: 1">Vitrine de Produtos</div>
     <a href="CompradorCarrinho.dc.html" aria-label="Ver carrinho de compras" style="position: relative; display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; flex-shrink: 0">
       <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 4H5L7.3 14.6A2 2 0 0 0 9.3 16.2H17.2A2 2 0 0 0 19.1 14.7L20.5 7.5H6.2" stroke="#FAF8F3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="20" r="1.4" fill="#FAF8F3"/><circle cx="17" cy="20" r="1.4" fill="#FAF8F3"/></svg>
       <span style="position: absolute; top: -2px; right: -2px; min-width: 16px; height: 16px; padding: 0 3px; border-radius: 8px; background: #C96A2C; color: #fff; font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center; line-height: 1">{{cartCount}}</span>
@@ -30,14 +31,25 @@
       <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#FAF8F3" stroke-width="1.8"/><circle cx="12" cy="8" r="1.6" fill="#FAF8F3"/><path d="M7 11h10M12 11v4M9.5 19l2.5-4 2.5 4" stroke="#FAF8F3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>
   </div>
+
+  <div style="display: flex; gap: 8px; padding: 10px 16px 0; flex-shrink: 0">
+    <button type="button" class="a11y-btn" onClick="{{toggleTextBig}}" style="background: {{textBtnBg}}; color: {{textBtnFg}}; border-color: {{textBtnBorder}}" aria-pressed="{{textBig}}">
+      <span style="font-weight: 800">Aa</span> Texto maior
+    </button>
+    <button type="button" class="a11y-btn" onClick="{{toggleContrast}}" style="background: {{contrastBtnBg}}; color: {{contrastBtnFg}}; border-color: {{contrastBtnBorder}}" aria-pressed="{{highContrast}}">
+      <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="{{contrastBtnFg}}" stroke-width="1.8"/><path d="M12 3V21" stroke="{{contrastBtnFg}}" stroke-width="1.8"/><path d="M12 3A9 9 0 0 1 12 21" fill="{{contrastBtnFg}}"/></svg>
+      Alto contraste
+    </button>
+  </div>
+
   <div style="display: flex; gap: 8px; padding: 14px 16px; overflow-x: auto; flex-shrink: 0">
     <sc-for list="{{chips}}" as="chip" hint-placeholder-count="6">
-      <button onClick="{{chip.pick}}" class="chip" style="background: {{chip.bg}}; color: {{chip.fg}}; border-color: {{chip.border}}">{{chip.label}}</button>
+      <button onClick="{{chip.pick}}" class="chip" style="background: {{chip.bg}}; color: {{chip.fg}}; border-color: {{chip.border}}; font-size: {{descSize}}px">{{chip.label}}</button>
     </sc-for>
   </div>
   <div style="flex: 1; overflow-y: auto; padding: 4px 16px 16px; display: flex; flex-direction: column; gap: 10px">
     <sc-for list="{{items}}" as="item" hint-placeholder-count="4">
-      <div class="card">
+      <div class="card" style="background: {{cardBg}}; border-color: {{cardBorder}}">
         <div style="width: 52px; height: 52px; border-radius: 10px; background: {{item.color}}; flex-shrink: 0; display: flex; align-items: center; justify-content: center">
           <sc-if value="{{item.isVerduras}}" hint-placeholder-val="{{false}}">
             <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M6 18C6 10 12 5 19 5C19 12 14 18 6 18Z" stroke="#2F6B3C" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 17L18 6" stroke="#2F6B3C" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -53,14 +65,14 @@
           </sc-if>
         </div>
         <div style="flex: 1; min-width: 0">
-          <div style="font-size: 15px; font-weight: 700; color: #22301C">{{item.name}}</div>
-          <div style="font-size: 12px; color: #6B7465">{{item.producer}}</div>
-          <div style="font-size: 13px; font-weight: 700; color: #C96A2C; margin-top: 2px">{{item.price}}</div>
+          <div style="font-size: {{titleSize}}px; font-weight: 700; color: {{textColor}}">{{item.name}}</div>
+          <div style="font-size: {{descSize}}px; color: {{mutedColor}}">{{item.producer}}</div>
+          <div style="font-size: {{descSize}}px; font-weight: 700; color: #C96A2C; margin-top: 2px">{{item.price}}</div>
         </div>
         <button type="button" class="fav-btn" onClick="{{item.toggleFav}}" aria-label="{{item.favLabel}}">
           <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="{{item.heartFill}}"><path d="M12 20s-7-4.2-9.3-8.6C1.4 9 2.4 6 5.2 5.1 7.2 4.5 9 5.3 10 7c0.6-1 1.6-1.6 2.8-1.6 2.6 0 4.5 2.1 4.5 4.6 0 0.6-0.1 1.1-0.3 1.6C15.3 15.7 12 20 12 20z" stroke="{{item.heartStroke}}" stroke-width="1.6" stroke-linejoin="round"/></svg>
         </button>
-        <a href="CompradorProduto.dc.html" style="padding: 8px 14px; border-radius: 10px; background: #EFF6EC; color: #2F6B3C; font-size: 13px; font-weight: 700; flex-shrink: 0">Ver</a>
+        <a href="CompradorProduto.dc.html" style="padding: 8px 14px; border-radius: 10px; background: {{linkBg}}; color: {{linkFg}}; font-size: {{descSize}}px; font-weight: 700; flex-shrink: 0">Ver</a>
       </div>
     </sc-for>
   </div>
@@ -70,7 +82,7 @@
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { cat: "Todos", favoritos: [] };
+    this.state = { cat: "Todos", favoritos: [], textBig: false, highContrast: false };
   }
   renderVals() {
     const products = [
@@ -85,18 +97,34 @@ class Component extends DCLogic {
     const cats = ["Todos", "Verduras", "Frutas", "Raízes", "Derivados"];
     const sel = this.state.cat;
     const favoritos = this.state.favoritos;
-    const chips = cats.map((c) => ({
-      label: c,
-      bg: c === sel ? "#2F6B3C" : "#ffffff",
-      fg: c === sel ? "#FAF8F3" : "#4C5A45",
-      border: c === sel ? "#2F6B3C" : "#D9E3D3",
-      pick: () => this.setState({ cat: c })
-    }));
+    const hc = this.state.highContrast;
+    const big = this.state.textBig;
+
+    const bg = hc ? "#0B0B0B" : "#FAF8F3";
+    const cardBg = hc ? "#1A1A1A" : "#fff";
+    const cardBorder = hc ? "#FFFFFF" : "#E7E2D6";
+    const textColor = hc ? "#FFFFFF" : "#22301C";
+    const mutedColor = hc ? "#E5E5E5" : "#6B7465";
+    const linkBg = hc ? "#2F6B3C" : "#EFF6EC";
+    const linkFg = hc ? "#FFFFFF" : "#2F6B3C";
+    const titleSize = big ? 18 : 15;
+    const descSize = big ? 15 : 12;
+
+    const chips = cats.map((c) => {
+      const isSel = c === sel;
+      return {
+        label: c,
+        bg: isSel ? (hc ? "#FFFFFF" : "#2F6B3C") : (hc ? "#1A1A1A" : "#ffffff"),
+        fg: isSel ? (hc ? "#000000" : "#FAF8F3") : (hc ? "#FFFFFF" : "#4C5A45"),
+        border: isSel ? (hc ? "#FFFFFF" : "#2F6B3C") : (hc ? "#FFFFFF" : "#D9E3D3"),
+        pick: () => this.setState({ cat: c })
+      };
+    });
     chips.push({
       label: sel === "Favoritos" ? "♥ Favoritos" : "♡ Favoritos",
-      bg: sel === "Favoritos" ? "#C96A2C" : "#ffffff",
-      fg: sel === "Favoritos" ? "#FFFFFF" : "#4C5A45",
-      border: sel === "Favoritos" ? "#C96A2C" : "#D9E3D3",
+      bg: sel === "Favoritos" ? "#C96A2C" : (hc ? "#1A1A1A" : "#ffffff"),
+      fg: sel === "Favoritos" ? "#FFFFFF" : (hc ? "#FFFFFF" : "#4C5A45"),
+      border: sel === "Favoritos" ? "#C96A2C" : (hc ? "#FFFFFF" : "#D9E3D3"),
       pick: () => this.setState({ cat: "Favoritos" })
     });
     const base = sel === "Todos" ? products : sel === "Favoritos" ? products.filter((p) => favoritos.includes(p.name)) : products.filter((p) => p.cat === sel);
@@ -112,7 +140,20 @@ class Component extends DCLogic {
         })
       };
     });
-    return { chips, items, cartCount: 2 };
+
+    return {
+      chips, items, cartCount: 2,
+      bg, cardBg, cardBorder, textColor, mutedColor, linkBg, linkFg, titleSize, descSize,
+      textBig: big, highContrast: hc,
+      textBtnBg: big ? "#2F6B3C" : (hc ? "#1A1A1A" : "#fff"),
+      textBtnFg: big ? "#FAF8F3" : (hc ? "#FFFFFF" : "#4C5A45"),
+      textBtnBorder: big ? "#2F6B3C" : (hc ? "#FFFFFF" : "#D9E3D3"),
+      contrastBtnBg: hc ? "#FFFFFF" : "#fff",
+      contrastBtnFg: hc ? "#000000" : "#4C5A45",
+      contrastBtnBorder: hc ? "#FFFFFF" : "#D9E3D3",
+      toggleTextBig: () => this.setState({ textBig: !big }),
+      toggleContrast: () => this.setState({ highContrast: !hc })
+    };
   }
 }
 </script>
