@@ -60,12 +60,18 @@ equipe), está em
 ## Apresentação
 
 Slides da apresentação (dividida em 3 partes, uma por integrante, com um slide sobre
-o carrinho de compras e os favoritos):
+o carrinho de compras e os favoritos, e um slide novo sobre a Acessibilidade):
 
 **Link dos slides:** https://claude.ai/artifact/TCypvWEk2UTz6GEfVSNTjp
 
 O roteiro de fala de cada parte está em
 [`relatorio/Falas_Apresentacao.md`](./relatorio/Falas_Apresentacao.md).
+
+## Arquivo compactado do projeto
+
+Todo o conteúdo deste repositório (protótipo, relatório e este README) também está
+disponível compactado em um único arquivo:
+[`AgroConecta-Projeto-Completo.zip`](./AgroConecta-Projeto-Completo.zip).
 
 ## Equipe
 
