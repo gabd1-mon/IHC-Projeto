@@ -23,6 +23,13 @@
       "x": 3290,
       "y": 0
     },
+    "Acessibilidade.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "w": 390,
+      "x": 3760,
+      "y": 0
+    },
     "Main.dc.html": {
       "h": 844,
       "is_interactive": true,
@@ -76,7 +83,7 @@
   "notes": {
     "n1": {
       "kind": "title1",
-      "maxW": 3760,
+      "maxW": 4230,
       "text": "Telas do Protótipo (clique para navegar)",
       "w": 240,
       "x": 0,
@@ -96,6 +103,7 @@
     "CompradorHome.dc.html",
     "CompradorProduto.dc.html",
     "CompradorCarrinho.dc.html",
+    "Acessibilidade.dc.html",
     "ProdutorPainel.dc.html",
     "ProdutorCadastrar.dc.html",
     "ProdutorEditar.dc.html",

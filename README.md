@@ -29,12 +29,16 @@ runtime da plataforma, então não roda como site estático neste repositório):
 | Editar Preço/Disponibilidade | `ProdutorEditar.dc.html` | US04 |
 | Compartilhar no WhatsApp | `ProdutorCompartilhar.dc.html` | US02 |
 | Carrinho de Compras | `CompradorCarrinho.dc.html` | US05 (novo) |
+| Acessibilidade (local das opções) | `Acessibilidade.dc.html` | RNF07 (novo) |
 | Mapa de Navegação (diagrama) | `MapaNavegacao.dc.html` | — |
 
 Novidades desta rodada: **carrinho de compras** (US05 — ajustar quantidade, remover
-item, ver total e finalizar pedido pelo WhatsApp) e **favoritos** (US06 — marcar
+item, ver total e finalizar pedido pelo WhatsApp), **favoritos** (US06 — marcar
 produtos com ❤ na Vitrine e no Detalhe do Produto, e filtrar a vitrine só pelos
-favoritos).
+favoritos) e uma tela de **Acessibilidade** (ícone no cabeçalho da Tela Inicial, da
+Vitrine e do Painel do Produtor) mostrando onde ficam as opções de texto maior, alto
+contraste, leitura em voz alta e linguagem simples — só o local está pronto; os
+controles ainda não ativam nada de verdade.
 
 ## Documento de Requisitos
 

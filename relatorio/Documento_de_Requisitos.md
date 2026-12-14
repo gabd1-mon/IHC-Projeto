@@ -60,6 +60,12 @@ mas não tinha como reuni-los numa compra única nem voltar rápido aos que mais
 | RNF04 | Categorias e status nunca dependem só da cor — sempre com ícone e texto |
 | RNF05 | O app não deve exigir cadastro complexo nem dependência de conexão de dados constante para o produtor divulgar produtos |
 | RNF06 | O protótipo não persiste dados entre sessões nem depende de banco de dados ou servidor (autorizado pelo enunciado da disciplina) |
+| RNF07 | O app deve ter um local único e visível de configurações de acessibilidade: aumentar tamanho do texto, alto contraste, leitura em voz alta (compatível com leitores de tela) e linguagem simples |
+
+> A tela "Acessibilidade" do protótipo mostra **onde** essas opções (RNF07) ficariam —
+> acessível pelo ícone no cabeçalho da Vitrine, do Painel do Produtor e da Tela Inicial —
+> mas os controles são apenas visuais (switches estáticos) nesta rodada; a ativação real
+> fica para uma próxima iteração.
 
 ## 5. Escopo e limitações do protótipo
 
