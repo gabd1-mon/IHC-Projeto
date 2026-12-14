@@ -28,7 +28,19 @@ runtime da plataforma, então não roda como site estático neste repositório):
 | Cadastrar Produto | `ProdutorCadastrar.dc.html` | US01 |
 | Editar Preço/Disponibilidade | `ProdutorEditar.dc.html` | US04 |
 | Compartilhar no WhatsApp | `ProdutorCompartilhar.dc.html` | US02 |
+| Carrinho de Compras | `CompradorCarrinho.dc.html` | US05 (novo) |
 | Mapa de Navegação (diagrama) | `MapaNavegacao.dc.html` | — |
+
+Novidades desta rodada: **carrinho de compras** (US05 — ajustar quantidade, remover
+item, ver total e finalizar pedido pelo WhatsApp) e **favoritos** (US06 — marcar
+produtos com ❤ na Vitrine e no Detalhe do Produto, e filtrar a vitrine só pelos
+favoritos).
+
+## Documento de Requisitos
+
+Requisitos funcionais e não funcionais, com rastreabilidade por história de usuário
+(incluindo as novas US05 e US06), em
+[`relatorio/Documento_de_Requisitos.md`](./relatorio/Documento_de_Requisitos.md).
 
 ## Relatório
 
@@ -40,12 +52,10 @@ equipe), está em
 
 ## Apresentação
 
-Slides da apresentação (dividida em 3 partes, uma por integrante):
+Slides da apresentação (dividida em 3 partes, uma por integrante, com um slide sobre
+o carrinho de compras e os favoritos):
 
 **Link dos slides:** https://claude.ai/artifact/TCypvWEk2UTz6GEfVSNTjp
-
-> O link é privado por padrão. Para os colegas e a professora acessarem, compartilhe pelo
-> menu "Share" da própria página do slide.
 
 O roteiro de fala de cada parte está em
 [`relatorio/Falas_Apresentacao.md`](./relatorio/Falas_Apresentacao.md).

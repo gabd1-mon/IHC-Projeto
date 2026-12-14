@@ -1,32 +1,107 @@
 {
   "v": 3,
-  "createdOnFiles": { "v": 1, "at": "2026-11-30T12:00:00Z" },
-  "title": "AgroConecta - Protótipo Hi-Fi",
-  "launch": { "view": "canvas" },
-  "pages": [],
+  "attachments": {},
   "boards": {
-    "Main.dc.html": { "x": 0, "y": 0, "w": 390, "h": 844, "is_interactive": true },
-    "CompradorHome.dc.html": { "x": 470, "y": 0, "w": 390, "h": 844, "is_interactive": true },
-    "CompradorProduto.dc.html": { "x": 940, "y": 0, "w": 390, "h": 844, "is_interactive": true },
-    "ProdutorPainel.dc.html": { "x": 1410, "y": 0, "w": 390, "h": 844, "is_interactive": true },
-    "ProdutorCadastrar.dc.html": { "x": 1880, "y": 0, "w": 390, "h": 844, "is_interactive": true },
-    "ProdutorEditar.dc.html": { "x": 2350, "y": 0, "w": 390, "h": 844, "is_interactive": true },
-    "ProdutorCompartilhar.dc.html": { "x": 2820, "y": 0, "w": 390, "h": 844, "is_interactive": true },
-    "MapaNavegacao.dc.html": { "x": 0, "y": 1000, "w": 1560, "h": 700, "is_interactive": false }
+    "CompradorHome.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "w": 390,
+      "x": 470,
+      "y": 0
+    },
+    "CompradorProduto.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "w": 390,
+      "x": 940,
+      "y": 0
+    },
+    "CompradorCarrinho.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "w": 390,
+      "x": 3290,
+      "y": 0
+    },
+    "Main.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "w": 390,
+      "x": 0,
+      "y": 0
+    },
+    "MapaNavegacao.dc.html": {
+      "h": 800,
+      "w": 1540,
+      "x": 0,
+      "y": 1017
+    },
+    "ProdutorCadastrar.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "w": 390,
+      "x": 1880,
+      "y": 0
+    },
+    "ProdutorCompartilhar.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "w": 390,
+      "x": 2820,
+      "y": 0
+    },
+    "ProdutorEditar.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "w": 390,
+      "x": 2350,
+      "y": 0
+    },
+    "ProdutorPainel.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "w": 390,
+      "x": 1410,
+      "y": 0
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-11-30T12:00:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
+  },
+  "notes": {
+    "n1": {
+      "kind": "title1",
+      "maxW": 3760,
+      "text": "Telas do Protótipo (clique para navegar)",
+      "w": 240,
+      "x": 0,
+      "y": -240
+    },
+    "n2": {
+      "kind": "title1",
+      "maxW": 1560,
+      "text": "Mapa de Navegação",
+      "w": 240,
+      "x": 0,
+      "y": 760
+    }
   },
   "order": [
     "Main.dc.html",
     "CompradorHome.dc.html",
     "CompradorProduto.dc.html",
+    "CompradorCarrinho.dc.html",
     "ProdutorPainel.dc.html",
     "ProdutorCadastrar.dc.html",
     "ProdutorEditar.dc.html",
     "ProdutorCompartilhar.dc.html",
     "MapaNavegacao.dc.html"
   ],
-  "notes": {
-    "n1": { "x": 0, "y": -240, "text": "Telas do Protótipo (clique para navegar)", "kind": "title1", "maxW": 3200 },
-    "n2": { "x": 0, "y": 760, "text": "Mapa de Navegação", "kind": "title1", "maxW": 1560 }
-  },
-  "designSystems": []
+  "pages": [],
+  "title": "AgroConecta - Protótipo Hi-Fi"
 }

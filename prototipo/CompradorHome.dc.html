@@ -13,6 +13,7 @@
   a { color: inherit; text-decoration: none; }
   .chip { padding: 8px 14px; border-radius: 20px; font-size: 13px; font-weight: 700; white-space: nowrap; border: 1px solid #D9E3D3; cursor: pointer; font-family: inherit; }
   .card { display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid #E7E2D6; border-radius: 14px; background: #fff; }
+  .fav-btn { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; flex-shrink: 0; border: none; background: transparent; cursor: pointer; padding: 0; }
 </style>
 </helmet>
 <div style="width: 390px; height: 844px; box-sizing: border-box; background: #FAF8F3; display: flex; flex-direction: column">
@@ -20,10 +21,14 @@
     <a href="Main.dc.html" aria-label="Voltar para a tela inicial" style="display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; flex-shrink: 0">
       <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M15 18L9 12L15 6" stroke="#FAF8F3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>
-    <div style="font-size: 19px; font-weight: 700; color: #FAF8F3">Vitrine de Produtos</div>
+    <div style="font-size: 19px; font-weight: 700; color: #FAF8F3; flex: 1">Vitrine de Produtos</div>
+    <a href="CompradorCarrinho.dc.html" aria-label="Ver carrinho de compras" style="position: relative; display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; flex-shrink: 0">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 4H5L7.3 14.6A2 2 0 0 0 9.3 16.2H17.2A2 2 0 0 0 19.1 14.7L20.5 7.5H6.2" stroke="#FAF8F3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="20" r="1.4" fill="#FAF8F3"/><circle cx="17" cy="20" r="1.4" fill="#FAF8F3"/></svg>
+      <span style="position: absolute; top: -2px; right: -2px; min-width: 16px; height: 16px; padding: 0 3px; border-radius: 8px; background: #C96A2C; color: #fff; font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center; line-height: 1">{{cartCount}}</span>
+    </a>
   </div>
   <div style="display: flex; gap: 8px; padding: 14px 16px; overflow-x: auto; flex-shrink: 0">
-    <sc-for list="{{chips}}" as="chip" hint-placeholder-count="5">
+    <sc-for list="{{chips}}" as="chip" hint-placeholder-count="6">
       <button onClick="{{chip.pick}}" class="chip" style="background: {{chip.bg}}; color: {{chip.fg}}; border-color: {{chip.border}}">{{chip.label}}</button>
     </sc-for>
   </div>
@@ -49,6 +54,9 @@
           <div style="font-size: 12px; color: #6B7465">{{item.producer}}</div>
           <div style="font-size: 13px; font-weight: 700; color: #C96A2C; margin-top: 2px">{{item.price}}</div>
         </div>
+        <button type="button" class="fav-btn" onClick="{{item.toggleFav}}" aria-label="{{item.favLabel}}">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="{{item.heartFill}}"><path d="M12 20s-7-4.2-9.3-8.6C1.4 9 2.4 6 5.2 5.1 7.2 4.5 9 5.3 10 7c0.6-1 1.6-1.6 2.8-1.6 2.6 0 4.5 2.1 4.5 4.6 0 0.6-0.1 1.1-0.3 1.6C15.3 15.7 12 20 12 20z" stroke="{{item.heartStroke}}" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </button>
         <a href="CompradorProduto.dc.html" style="padding: 8px 14px; border-radius: 10px; background: #EFF6EC; color: #2F6B3C; font-size: 13px; font-weight: 700; flex-shrink: 0">Ver</a>
       </div>
     </sc-for>
@@ -59,7 +67,7 @@
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { cat: "Todos" };
+    this.state = { cat: "Todos", favoritos: [] };
   }
   renderVals() {
     const products = [
@@ -73,6 +81,7 @@ class Component extends DCLogic {
     ];
     const cats = ["Todos", "Verduras", "Frutas", "Raízes", "Derivados"];
     const sel = this.state.cat;
+    const favoritos = this.state.favoritos;
     const chips = cats.map((c) => ({
       label: c,
       bg: c === sel ? "#2F6B3C" : "#ffffff",
@@ -80,8 +89,27 @@ class Component extends DCLogic {
       border: c === sel ? "#2F6B3C" : "#D9E3D3",
       pick: () => this.setState({ cat: c })
     }));
-    const items = sel === "Todos" ? products : products.filter((p) => p.cat === sel);
-    return { chips, items };
+    chips.push({
+      label: sel === "Favoritos" ? "♥ Favoritos" : "♡ Favoritos",
+      bg: sel === "Favoritos" ? "#C96A2C" : "#ffffff",
+      fg: sel === "Favoritos" ? "#FFFFFF" : "#4C5A45",
+      border: sel === "Favoritos" ? "#C96A2C" : "#D9E3D3",
+      pick: () => this.setState({ cat: "Favoritos" })
+    });
+    const base = sel === "Todos" ? products : sel === "Favoritos" ? products.filter((p) => favoritos.includes(p.name)) : products.filter((p) => p.cat === sel);
+    const items = base.map((p) => {
+      const isFav = favoritos.includes(p.name);
+      return {
+        ...p,
+        heartFill: isFav ? "#C96A2C" : "none",
+        heartStroke: isFav ? "#C96A2C" : "#8B5E34",
+        favLabel: isFav ? "Remover " + p.name + " dos favoritos" : "Adicionar " + p.name + " aos favoritos",
+        toggleFav: () => this.setState({
+          favoritos: isFav ? favoritos.filter((n) => n !== p.name) : [...favoritos, p.name]
+        })
+      };
+    });
+    return { chips, items, cartCount: 2 };
   }
 }
 </script>
