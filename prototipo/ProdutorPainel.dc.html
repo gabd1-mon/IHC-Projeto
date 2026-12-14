@@ -11,36 +11,48 @@
 <style>
   body { margin: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
   a { color: inherit; text-decoration: none; }
-  .card { display: flex; flex-direction: column; gap: 10px; padding: 14px; border: 1px solid #E7E2D6; border-radius: 14px; background: #fff; }
+  .card { display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 14px; }
   .iconbtn { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 10px; border-radius: 10px; font-size: 12px; font-weight: 700; border: none; font-family: inherit; }
   .switch { width: 40px; height: 22px; border-radius: 12px; position: relative; flex-shrink: 0; border: none; padding: 0; }
   .knob { position: absolute; top: 2px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: left 0.15s; }
   .addbtn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 50px; border-radius: 14px; background: #2F6B3C; color: #FAF8F3; font-size: 15px; font-weight: 700; border: none; font-family: inherit; flex-shrink: 0 }
+  .a11y-btn { display: flex; align-items: center; gap: 4px; padding: 6px 10px; border-radius: 16px; font-size: 12px; font-weight: 700; border: 1px solid #D9E3D3; background: #fff; cursor: pointer; font-family: inherit; white-space: nowrap; }
 </style>
 </helmet>
-<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FAF8F3; display: flex; flex-direction: column">
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: {{bg}}; display: flex; flex-direction: column">
   <div style="display: flex; align-items: center; gap: 12px; padding: 18px 20px 14px; background: #2F6B3C; flex-shrink: 0">
     <a href="Main.dc.html" aria-label="Voltar para a tela inicial" style="display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; flex-shrink: 0">
       <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M15 18L9 12L15 6" stroke="#FAF8F3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>
     <div>
-      <div style="font-size: 17px; font-weight: 700; color: #FAF8F3">Olá, João!</div>
-      <div style="font-size: 12px; color: #D7E8CF">Sítio Boa Vista</div>
+      <div style="font-size: {{titleSize}}px; font-weight: 700; color: #FAF8F3">Olá, João!</div>
+      <div style="font-size: {{descSize}}px; color: #D7E8CF">Sítio Boa Vista</div>
     </div>
     <a href="Acessibilidade.dc.html" aria-label="Opções de acessibilidade" style="margin-left: auto; display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; flex-shrink: 0">
       <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#FAF8F3" stroke-width="1.8"/><circle cx="12" cy="8" r="1.6" fill="#FAF8F3"/><path d="M7 11h10M12 11v4M9.5 19l2.5-4 2.5 4" stroke="#FAF8F3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>
   </div>
+
+  <div style="display: flex; gap: 8px; padding: 10px 16px 0; flex-shrink: 0">
+    <button type="button" class="a11y-btn" onClick="{{toggleTextBig}}" style="background: {{textBtnBg}}; color: {{textBtnFg}}; border-color: {{textBtnBorder}}" aria-pressed="{{textBig}}">
+      <span style="font-weight: 800">Aa</span> Texto maior
+    </button>
+    <button type="button" class="a11y-btn" onClick="{{toggleContrast}}" style="background: {{contrastBtnBg}}; color: {{contrastBtnFg}}; border-color: {{contrastBtnBorder}}" aria-pressed="{{highContrast}}">
+      <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="{{contrastBtnFg}}" stroke-width="1.8"/><path d="M12 3V21" stroke="{{contrastBtnFg}}" stroke-width="1.8"/><path d="M12 3A9 9 0 0 1 12 21" fill="{{contrastBtnFg}}"/></svg>
+      Alto contraste
+    </button>
+  </div>
+
   <div style="padding: 16px; flex-shrink: 0">
     <a href="ProdutorCadastrar.dc.html" class="addbtn">
       <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 5V19M5 12H19" stroke="#FAF8F3" stroke-width="2.2" stroke-linecap="round"/></svg>
       Cadastrar novo produto
     </a>
   </div>
-  <div style="padding: 0 16px 4px; font-size: 13px; font-weight: 700; color: #4C5A45; flex-shrink: 0">Meus produtos</div>
+  <div style="padding: 0 16px 4px; font-size: {{descSize}}px; font-weight: 700; color: {{mutedColor}}; flex-shrink: 0">Meus produtos</div>
   <div style="flex: 1; overflow-y: auto; padding: 8px 16px 16px; display: flex; flex-direction: column; gap: 10px">
     <sc-for list="{{items}}" as="item" hint-placeholder-count="3">
-      <div class="card">
+      <div class="card" style="background: {{cardBg}}; border: 1px solid {{cardBorder}}">
         <div style="display: flex; align-items: center; gap: 12px">
           <div style="width: 48px; height: 48px; border-radius: 10px; background: {{item.color}}; flex-shrink: 0; display: flex; align-items: center; justify-content: center">
             <sc-if value="{{item.isVerduras}}" hint-placeholder-val="{{false}}">
@@ -51,21 +63,21 @@
             </sc-if>
           </div>
           <div style="flex: 1; min-width: 0">
-            <div style="font-size: 15px; font-weight: 700; color: #22301C">{{item.name}}</div>
-            <div style="font-size: 13px; font-weight: 700; color: #C96A2C">{{item.price}}</div>
+            <div style="font-size: {{titleSize}}px; font-weight: 700; color: {{textColor}}">{{item.name}}</div>
+            <div style="font-size: {{descSize}}px; font-weight: 700; color: #C96A2C">{{item.price}}</div>
           </div>
           <button class="switch" onClick="{{item.toggle}}" style="background: {{item.switchBg}}" aria-label="{{item.switchLabel}}">
             <span class="knob" style="left: {{item.knobLeft}}"></span>
           </button>
         </div>
-        <div style="font-size: 12px; font-weight: 700; color: {{item.statusColor}}">{{item.statusText}}</div>
+        <div style="font-size: {{descSize}}px; font-weight: 700; color: {{item.statusColor}}">{{item.statusText}}</div>
         <div style="display: flex; gap: 8px">
-          <a href="ProdutorEditar.dc.html" class="iconbtn" style="background: #EFF6EC; color: #2F6B3C; flex: 1">
-            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 20h4L19 9l-4-4L4 16v4Z" stroke="#2F6B3C" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          <a href="ProdutorEditar.dc.html" class="iconbtn" style="background: {{actionBg}}; color: {{actionFg}}; flex: 1; font-size: {{descSize}}px">
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 20h4L19 9l-4-4L4 16v4Z" stroke="{{actionFg}}" stroke-width="1.8" stroke-linejoin="round"/></svg>
             Editar
           </a>
-          <a href="ProdutorCompartilhar.dc.html" class="iconbtn" style="background: #E9F6E6; color: #1E5C2A; flex: 1">
-            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M20 12a8 8 0 1 1-3.6-6.7M20 12l-7 2-2 7" stroke="#1E5C2A" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>
+          <a href="ProdutorCompartilhar.dc.html" class="iconbtn" style="background: {{shareBg}}; color: {{shareFg}}; flex: 1; font-size: {{descSize}}px">
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M20 12a8 8 0 1 1-3.6-6.7M20 12l-7 2-2 7" stroke="{{shareFg}}" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>
             Compartilhar
           </a>
         </div>
@@ -79,10 +91,14 @@ class Component extends DCLogic {
   constructor(props) {
     super(props);
     this.state = {
-      available: { tomate: true, alface: true, mandioca: false }
+      available: { tomate: true, alface: true, mandioca: false },
+      textBig: false,
+      highContrast: false
     };
   }
   renderVals() {
+    const hc = this.state.highContrast;
+    const big = this.state.textBig;
     const base = [
       { key: "tomate", name: "Tomate Caqui", price: "R$ 6,90/kg", color: "#D7E8CF", isVerduras: true, isRaizes: false },
       { key: "alface", name: "Alface Crespa", price: "R$ 3,50/unid.", color: "#D7E8CF", isVerduras: true, isRaizes: false },
@@ -92,18 +108,42 @@ class Component extends DCLogic {
       const on = this.state.available[p.key];
       return {
         ...p,
-        switchBg: on ? "#2F6B3C" : "#D9D4C6",
+        switchBg: on ? (hc ? "#FFFFFF" : "#2F6B3C") : (hc ? "#4A4A4A" : "#D9D4C6"),
         knobLeft: on ? "20px" : "2px",
         switchLabel: on ? "Marcar como indisponível" : "Marcar como disponível",
         statusText: on ? "Disponível" : "Indisponível",
-        statusColor: on ? "#2F6B3C" : "#A85D2C",
+        statusColor: on ? (hc ? "#FFFFFF" : "#2F6B3C") : (hc ? "#F0D9A8" : "#A85D2C"),
         toggle: () =>
           this.setState({
             available: { ...this.state.available, [p.key]: !on }
           })
       };
     });
-    return { items };
+
+    const bg = hc ? "#0B0B0B" : "#FAF8F3";
+    const cardBg = hc ? "#1A1A1A" : "#fff";
+    const cardBorder = hc ? "#FFFFFF" : "#E7E2D6";
+    const textColor = hc ? "#FFFFFF" : "#22301C";
+    const mutedColor = hc ? "#E5E5E5" : "#4C5A45";
+    const actionBg = hc ? "#2F6B3C" : "#EFF6EC";
+    const actionFg = hc ? "#FFFFFF" : "#2F6B3C";
+    const shareBg = hc ? "#1A1A1A" : "#E9F6E6";
+    const shareFg = hc ? "#FFFFFF" : "#1E5C2A";
+    const titleSize = big ? 18 : 15;
+    const descSize = big ? 15 : 12;
+
+    return {
+      items, bg, cardBg, cardBorder, textColor, mutedColor, actionBg, actionFg, shareBg, shareFg, titleSize, descSize,
+      textBig: big, highContrast: hc,
+      textBtnBg: big ? "#2F6B3C" : (hc ? "#1A1A1A" : "#fff"),
+      textBtnFg: big ? "#FAF8F3" : (hc ? "#FFFFFF" : "#4C5A45"),
+      textBtnBorder: big ? "#2F6B3C" : (hc ? "#FFFFFF" : "#D9E3D3"),
+      contrastBtnBg: hc ? "#FFFFFF" : "#fff",
+      contrastBtnFg: hc ? "#000000" : "#4C5A45",
+      contrastBtnBorder: hc ? "#FFFFFF" : "#D9E3D3",
+      toggleTextBig: () => this.setState({ textBig: !big }),
+      toggleContrast: () => this.setState({ highContrast: !hc })
+    };
   }
 }
 </script>

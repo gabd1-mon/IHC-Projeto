@@ -13,17 +13,29 @@
   a { color: inherit; text-decoration: none; }
   .tag { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; }
   .btn-whats { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 54px; border-radius: 14px; background: #25D366; color: #ffffff; font-size: 16px; font-weight: 700; border: none; font-family: inherit; }
-  .btn-cart { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 54px; border-radius: 14px; background: #EFF6EC; color: #2F6B3C; font-size: 16px; font-weight: 700; border: 1.5px solid #2F6B3C; font-family: inherit; }
+  .btn-cart { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 54px; border-radius: 14px; font-size: 16px; font-weight: 700; font-family: inherit; }
   .fav-btn { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; flex-shrink: 0; border: none; background: #ffffff; border-radius: 10px; cursor: pointer; padding: 0; }
+  .a11y-btn { display: flex; align-items: center; gap: 4px; padding: 6px 10px; border-radius: 16px; font-size: 12px; font-weight: 700; border: 1px solid #D9E3D3; background: #fff; cursor: pointer; font-family: inherit; white-space: nowrap; }
 </style>
 </helmet>
-<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FAF8F3; display: flex; flex-direction: column">
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: {{bg}}; display: flex; flex-direction: column">
   <div style="display: flex; align-items: center; gap: 12px; padding: 18px 20px 14px; background: #2F6B3C; flex-shrink: 0">
     <a href="CompradorHome.dc.html" aria-label="Voltar para a vitrine" style="display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; flex-shrink: 0">
       <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M15 18L9 12L15 6" stroke="#FAF8F3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>
-    <div style="font-size: 19px; font-weight: 700; color: #FAF8F3">Detalhe do Produto</div>
+    <div style="font-size: {{titleSize}}px; font-weight: 700; color: #FAF8F3">Detalhe do Produto</div>
   </div>
+
+  <div style="display: flex; gap: 8px; padding: 10px 16px 0; flex-shrink: 0">
+    <button type="button" class="a11y-btn" onClick="{{toggleTextBig}}" style="background: {{textBtnBg}}; color: {{textBtnFg}}; border-color: {{textBtnBorder}}" aria-pressed="{{textBig}}">
+      <span style="font-weight: 800">Aa</span> Texto maior
+    </button>
+    <button type="button" class="a11y-btn" onClick="{{toggleContrast}}" style="background: {{contrastBtnBg}}; color: {{contrastBtnFg}}; border-color: {{contrastBtnBorder}}" aria-pressed="{{highContrast}}">
+      <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="{{contrastBtnFg}}" stroke-width="1.8"/><path d="M12 3V21" stroke="{{contrastBtnFg}}" stroke-width="1.8"/><path d="M12 3A9 9 0 0 1 12 21" fill="{{contrastBtnFg}}"/></svg>
+      Alto contraste
+    </button>
+  </div>
+
   <div style="flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 18px">
     <div style="position: relative; width: 100%; height: 180px; border-radius: 16px; background: #D7E8CF; display: flex; align-items: center; justify-content: center">
       <svg aria-hidden="true" width="56" height="56" viewBox="0 0 24 24" fill="none"><path d="M6 18C6 10 12 5 19 5C19 12 14 18 6 18Z" stroke="#2F6B3C" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 17L18 6" stroke="#2F6B3C" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -32,40 +44,40 @@
       </button>
     </div>
     <div>
-      <div style="font-size: 22px; font-weight: 800; color: #22301C">Tomate Caqui</div>
-      <div style="font-size: 14px; color: #6B7465; margin-top: 2px">Vendido por Sítio Boa Vista</div>
+      <div style="font-size: {{h1Size}}px; font-weight: 800; color: {{textColor}}">Tomate Caqui</div>
+      <div style="font-size: {{descSize}}px; color: {{mutedColor}}; margin-top: 2px">Vendido por Sítio Boa Vista</div>
     </div>
     <div style="display: flex; align-items: center; gap: 10px">
-      <div style="font-size: 24px; font-weight: 800; color: #C96A2C">R$ 6,90</div>
-      <div style="font-size: 14px; color: #6B7465">/ kg</div>
-      <div class="tag" style="background: #E9F6E6; color: #2F6B3C; margin-left: auto">Disponível agora</div>
+      <div style="font-size: {{priceSize}}px; font-weight: 800; color: #C96A2C">R$ 6,90</div>
+      <div style="font-size: {{descSize}}px; color: {{mutedColor}}">/ kg</div>
+      <div class="tag" style="background: {{tagBg}}; color: {{tagFg}}; margin-left: auto; font-size: {{descSize}}px">Disponível agora</div>
     </div>
-    <div style="height: 1px; background: #E7E2D6"></div>
+    <div style="height: 1px; background: {{divider}}"></div>
     <div>
-      <div style="font-size: 14px; font-weight: 700; color: #22301C; margin-bottom: 6px">Sobre o produto</div>
-      <div style="font-size: 14px; color: #4C5A45; line-height: 21px">Tomate caqui colhido no mesmo dia, cultivado sem agrotóxicos no Sítio Boa Vista, zona rural de São Bento. Entrega combinada direto com o produtor.</div>
+      <div style="font-size: {{descSize}}px; font-weight: 700; color: {{textColor}}; margin-bottom: 6px">Sobre o produto</div>
+      <div style="font-size: {{descSize}}px; color: {{mutedColor}}; line-height: 1.5">Tomate caqui colhido no mesmo dia, cultivado sem agrotóxicos no Sítio Boa Vista, zona rural de São Bento. Entrega combinada direto com o produtor.</div>
     </div>
-    <div style="height: 1px; background: #E7E2D6"></div>
+    <div style="height: 1px; background: {{divider}}"></div>
     <div>
-      <div style="font-size: 14px; font-weight: 700; color: #22301C; margin-bottom: 8px">Categoria</div>
-      <div class="tag" style="background: #EFF6EC; color: #2F6B3C">Verduras</div>
+      <div style="font-size: {{descSize}}px; font-weight: 700; color: {{textColor}}; margin-bottom: 8px">Categoria</div>
+      <div class="tag" style="background: {{tagBg2}}; color: {{tagFg2}}; font-size: {{descSize}}px">Verduras</div>
     </div>
     <sc-if value="{{inCart}}" hint-placeholder-val="{{false}}">
-      <div style="padding: 14px; border-radius: 14px; background: #EFF6EC; border: 1px solid #BFE0B5; display: flex; align-items: center; justify-content: space-between; gap: 12px">
-        <div style="font-size: 13px; font-weight: 700; color: #1E5C2A">Adicionado ao carrinho!</div>
-        <a href="CompradorCarrinho.dc.html" style="font-size: 13px; font-weight: 700; color: #2F6B3C">Ver carrinho →</a>
+      <div style="padding: 14px; border-radius: 14px; background: {{tagBg2}}; border: 1px solid {{bannerBorder}}; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+        <div style="font-size: {{descSize}}px; font-weight: 700; color: {{bannerFg}}">Adicionado ao carrinho!</div>
+        <a href="CompradorCarrinho.dc.html" style="font-size: {{descSize}}px; font-weight: 700; color: {{tagFg}}">Ver carrinho →</a>
       </div>
     </sc-if>
     <sc-if value="{{showContact}}" hint-placeholder-val="{{false}}">
-      <div style="padding: 14px; border-radius: 14px; background: #E9F6E6; border: 1px solid #BEE3B6">
-        <div style="font-size: 13px; font-weight: 700; color: #1E5C2A; margin-bottom: 4px">Abrindo WhatsApp…</div>
-        <div style="font-size: 13px; color: #2F6B3C; line-height: 19px">"Olá! Vi o Tomate Caqui no AgroConecta e gostaria de combinar a compra."</div>
+      <div style="padding: 14px; border-radius: 14px; background: {{tagBg}}; border: 1px solid {{bannerBorder}}">
+        <div style="font-size: {{descSize}}px; font-weight: 700; color: {{bannerFg}}; margin-bottom: 4px">Abrindo WhatsApp…</div>
+        <div style="font-size: {{descSize}}px; color: {{tagFg}}; line-height: 1.5">"Olá! Vi o Tomate Caqui no AgroConecta e gostaria de combinar a compra."</div>
       </div>
     </sc-if>
   </div>
   <div style="padding: 16px 20px 22px; flex-shrink: 0; display: flex; flex-direction: column; gap: 10px">
-    <button class="btn-cart" onClick="{{addToCart}}">
-      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 4H5L7.3 14.6A2 2 0 0 0 9.3 16.2H17.2A2 2 0 0 0 19.1 14.7L20.5 7.5H6.2" stroke="#2F6B3C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="20" r="1.4" fill="#2F6B3C"/><circle cx="17" cy="20" r="1.4" fill="#2F6B3C"/></svg>
+    <button class="btn-cart" onClick="{{addToCart}}" style="background: {{cartBtnBg}}; color: {{cartBtnFg}}; border: 1.5px solid {{cartBtnBorder}}">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 4H5L7.3 14.6A2 2 0 0 0 9.3 16.2H17.2A2 2 0 0 0 19.1 14.7L20.5 7.5H6.2" stroke="{{cartBtnFg}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="20" r="1.4" fill="{{cartBtnFg}}"/><circle cx="17" cy="20" r="1.4" fill="{{cartBtnFg}}"/></svg>
       Adicionar ao carrinho
     </button>
     <button class="btn-whats" onClick="{{openContact}}">
@@ -79,11 +91,35 @@
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { showContact: false, inCart: false, isFav: false };
+    this.state = { showContact: false, inCart: false, isFav: false, textBig: false, highContrast: false };
   }
   renderVals() {
     const isFav = this.state.isFav;
+    const hc = this.state.highContrast;
+    const big = this.state.textBig;
+
+    const bg = hc ? "#0B0B0B" : "#FAF8F3";
+    const textColor = hc ? "#FFFFFF" : "#22301C";
+    const mutedColor = hc ? "#E5E5E5" : "#6B7465";
+    const divider = hc ? "#333333" : "#E7E2D6";
+    const tagBg = hc ? "#1A1A1A" : "#E9F6E6";
+    const tagFg = hc ? "#FFFFFF" : "#2F6B3C";
+    const tagBg2 = hc ? "#1A1A1A" : "#EFF6EC";
+    const tagFg2 = hc ? "#FFFFFF" : "#2F6B3C";
+    const bannerBorder = hc ? "#FFFFFF" : "#BFE0B5";
+    const bannerFg = hc ? "#FFFFFF" : "#1E5C2A";
+    const cartBtnBg = hc ? "#2F6B3C" : "#EFF6EC";
+    const cartBtnFg = hc ? "#FFFFFF" : "#2F6B3C";
+    const cartBtnBorder = hc ? "#FFFFFF" : "#2F6B3C";
+
+    const titleSize = big ? 22 : 19;
+    const h1Size = big ? 26 : 22;
+    const priceSize = big ? 28 : 24;
+    const descSize = big ? 16 : 14;
+
     return {
+      bg, textColor, mutedColor, divider, tagBg, tagFg, tagBg2, tagFg2, bannerBorder, bannerFg,
+      cartBtnBg, cartBtnFg, cartBtnBorder, titleSize, h1Size, priceSize, descSize,
       showContact: this.state.showContact,
       inCart: this.state.inCart,
       openContact: () => this.setState({ showContact: true }),
@@ -91,7 +127,17 @@ class Component extends DCLogic {
       heartFill: isFav ? "#C96A2C" : "none",
       heartStroke: isFav ? "#C96A2C" : "#8B5E34",
       favLabel: isFav ? "Remover dos favoritos" : "Adicionar aos favoritos",
-      toggleFav: () => this.setState({ isFav: !isFav })
+      toggleFav: () => this.setState({ isFav: !isFav }),
+
+      textBig: big, highContrast: hc,
+      textBtnBg: big ? "#2F6B3C" : (hc ? "#1A1A1A" : "#fff"),
+      textBtnFg: big ? "#FAF8F3" : (hc ? "#FFFFFF" : "#4C5A45"),
+      textBtnBorder: big ? "#2F6B3C" : (hc ? "#FFFFFF" : "#D9E3D3"),
+      contrastBtnBg: hc ? "#FFFFFF" : "#fff",
+      contrastBtnFg: hc ? "#000000" : "#4C5A45",
+      contrastBtnBorder: hc ? "#FFFFFF" : "#D9E3D3",
+      toggleTextBig: () => this.setState({ textBig: !big }),
+      toggleContrast: () => this.setState({ highContrast: !hc })
     };
   }
 }

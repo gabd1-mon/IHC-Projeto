@@ -11,35 +11,46 @@
 <style>
   body { margin: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
   a { color: inherit; text-decoration: none; }
-  .row { display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid #E7E2D6; border-radius: 14px; background: #fff; }
-  .qty-btn { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 8px; border: 1px solid #D9E3D3; background: #fff; font-size: 16px; font-weight: 700; color: #2F6B3C; cursor: pointer; font-family: inherit; }
+  .row { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 14px; }
+  .qty-btn { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 8px; font-size: 16px; font-weight: 700; cursor: pointer; font-family: inherit; }
   .remove-btn { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border: none; background: transparent; color: #A85D2C; cursor: pointer; flex-shrink: 0; }
   .btn-whats { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 54px; border-radius: 14px; background: #25D366; color: #ffffff; font-size: 16px; font-weight: 700; border: none; font-family: inherit; }
   .btn-whats[disabled] { background: #BFC9BA; }
+  .a11y-btn { display: flex; align-items: center; gap: 4px; padding: 6px 10px; border-radius: 16px; font-size: 12px; font-weight: 700; border: 1px solid #D9E3D3; background: #fff; cursor: pointer; font-family: inherit; white-space: nowrap; }
 </style>
 </helmet>
-<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FAF8F3; display: flex; flex-direction: column">
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: {{bg}}; display: flex; flex-direction: column">
   <div style="display: flex; align-items: center; gap: 12px; padding: 18px 20px 14px; background: #2F6B3C; flex-shrink: 0">
     <a href="CompradorHome.dc.html" aria-label="Voltar para a vitrine" style="display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; flex-shrink: 0">
       <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M15 18L9 12L15 6" stroke="#FAF8F3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>
-    <div style="font-size: 19px; font-weight: 700; color: #FAF8F3">Carrinho de Compras</div>
+    <div style="font-size: {{titleSize}}px; font-weight: 700; color: #FAF8F3">Carrinho de Compras</div>
+  </div>
+
+  <div style="display: flex; gap: 8px; padding: 10px 16px 0; flex-shrink: 0">
+    <button type="button" class="a11y-btn" onClick="{{toggleTextBig}}" style="background: {{textBtnBg}}; color: {{textBtnFg}}; border-color: {{textBtnBorder}}" aria-pressed="{{textBig}}">
+      <span style="font-weight: 800">Aa</span> Texto maior
+    </button>
+    <button type="button" class="a11y-btn" onClick="{{toggleContrast}}" style="background: {{contrastBtnBg}}; color: {{contrastBtnFg}}; border-color: {{contrastBtnBorder}}" aria-pressed="{{highContrast}}">
+      <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="{{contrastBtnFg}}" stroke-width="1.8"/><path d="M12 3V21" stroke="{{contrastBtnFg}}" stroke-width="1.8"/><path d="M12 3A9 9 0 0 1 12 21" fill="{{contrastBtnFg}}"/></svg>
+      Alto contraste
+    </button>
   </div>
 
   <sc-if value="{{hasItems}}" hint-placeholder-val="{{true}}">
     <div style="flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px">
       <sc-for list="{{items}}" as="item" hint-placeholder-count="2">
-        <div class="row">
+        <div class="row" style="background: {{cardBg}}; border: 1px solid {{cardBorder}}">
           <div style="width: 48px; height: 48px; border-radius: 10px; background: {{item.color}}; flex-shrink: 0"></div>
           <div style="flex: 1; min-width: 0">
-            <div style="font-size: 15px; font-weight: 700; color: #22301C">{{item.name}}</div>
-            <div style="font-size: 12px; color: #6B7465">{{item.producer}}</div>
-            <div style="font-size: 13px; font-weight: 700; color: #C96A2C; margin-top: 2px">{{item.unitPrice}} · subtotal {{item.subtotal}}</div>
+            <div style="font-size: {{titleSize}}px; font-weight: 700; color: {{textColor}}">{{item.name}}</div>
+            <div style="font-size: {{descSize}}px; color: {{mutedColor}}">{{item.producer}}</div>
+            <div style="font-size: {{descSize}}px; font-weight: 700; color: #C96A2C; margin-top: 2px">{{item.unitPrice}} · subtotal {{item.subtotal}}</div>
           </div>
           <div style="display: flex; align-items: center; gap: 8px; flex-shrink: 0">
-            <button type="button" class="qty-btn" onClick="{{item.dec}}" aria-label="Diminuir quantidade de {{item.name}}">−</button>
-            <div style="min-width: 18px; text-align: center; font-size: 14px; font-weight: 700; color: #22301C">{{item.qty}}</div>
-            <button type="button" class="qty-btn" onClick="{{item.inc}}" aria-label="Aumentar quantidade de {{item.name}}">+</button>
+            <button type="button" class="qty-btn" onClick="{{item.dec}}" aria-label="Diminuir quantidade de {{item.name}}" style="border: 1px solid {{qtyBorder}}; background: {{qtyBg}}; color: {{qtyFg}}">−</button>
+            <div style="min-width: 18px; text-align: center; font-size: {{descSize}}px; font-weight: 700; color: {{textColor}}">{{item.qty}}</div>
+            <button type="button" class="qty-btn" onClick="{{item.inc}}" aria-label="Aumentar quantidade de {{item.name}}" style="border: 1px solid {{qtyBorder}}; background: {{qtyBg}}; color: {{qtyFg}}">+</button>
           </div>
           <button type="button" class="remove-btn" onClick="{{item.remove}}" aria-label="Remover {{item.name}} do carrinho">
             <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 7H19M10 11V16M14 11V16M6 7L7 19A2 2 0 0 0 9 21H15A2 2 0 0 0 17 19L18 7M9 7V4A1 1 0 0 1 10 3H14A1 1 0 0 1 15 4V7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -47,18 +58,18 @@
         </div>
       </sc-for>
 
-      <div style="height: 1px; background: #E7E2D6; margin: 6px 0"></div>
+      <div style="height: 1px; background: {{divider}}; margin: 6px 0"></div>
       <div style="display: flex; align-items: center; justify-content: space-between; padding: 0 4px">
-        <div style="font-size: 15px; font-weight: 700; color: #22301C">Total</div>
-        <div style="font-size: 20px; font-weight: 800; color: #C96A2C">{{total}}</div>
+        <div style="font-size: {{titleSize}}px; font-weight: 700; color: {{textColor}}">Total</div>
+        <div style="font-size: {{totalSize}}px; font-weight: 800; color: #C96A2C">{{total}}</div>
       </div>
-      <div style="font-size: 12px; color: #6B7465; padding: 0 4px">A entrega é combinada direto com cada produtor pelo WhatsApp.</div>
+      <div style="font-size: {{descSize}}px; color: {{mutedColor}}; padding: 0 4px">A entrega é combinada direto com cada produtor pelo WhatsApp.</div>
     </div>
 
     <sc-if value="{{sent}}" hint-placeholder-val="{{false}}">
-      <div style="margin: 0 20px 16px; padding: 14px; border-radius: 14px; background: #E9F6E6; border: 1px solid #BEE3B6">
-        <div style="font-size: 13px; font-weight: 700; color: #1E5C2A; margin-bottom: 4px">Pedido enviado!</div>
-        <div style="font-size: 13px; color: #2F6B3C; line-height: 19px">Agora é só combinar a entrega com cada produtor pelo WhatsApp.</div>
+      <div style="margin: 0 20px 16px; padding: 14px; border-radius: 14px; background: {{bannerBg}}; border: 1px solid {{bannerBorder}}">
+        <div style="font-size: {{descSize}}px; font-weight: 700; color: {{bannerFg}}; margin-bottom: 4px">Pedido enviado!</div>
+        <div style="font-size: {{descSize}}px; color: {{bannerFg2}}; line-height: 1.5">Agora é só combinar a entrega com cada produtor pelo WhatsApp.</div>
       </div>
     </sc-if>
 
@@ -73,8 +84,8 @@
   <sc-if value="{{empty}}" hint-placeholder-val="{{false}}">
     <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 20px; text-align: center">
       <svg aria-hidden="true" width="56" height="56" viewBox="0 0 24 24" fill="none"><path d="M3 4H5L7.3 14.6A2 2 0 0 0 9.3 16.2H17.2A2 2 0 0 0 19.1 14.7L20.5 7.5H6.2" stroke="#BFC9BA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="20" r="1.4" fill="#BFC9BA"/><circle cx="17" cy="20" r="1.4" fill="#BFC9BA"/></svg>
-      <div style="font-size: 16px; font-weight: 700; color: #22301C">Seu carrinho está vazio</div>
-      <a href="CompradorHome.dc.html" style="padding: 12px 24px; border-radius: 12px; background: #2F6B3C; color: #FAF8F3; font-size: 14px; font-weight: 700">Ver produtos na vitrine</a>
+      <div style="font-size: {{titleSize}}px; font-weight: 700; color: {{textColor}}">Seu carrinho está vazio</div>
+      <a href="CompradorHome.dc.html" style="padding: 12px 24px; border-radius: 12px; background: #2F6B3C; color: #FAF8F3; font-size: {{descSize}}px; font-weight: 700">Ver produtos na vitrine</a>
     </div>
   </sc-if>
 </div>
@@ -85,6 +96,8 @@ class Component extends DCLogic {
     super(props);
     this.state = {
       sent: false,
+      textBig: false,
+      highContrast: false,
       cart: [
         { name: "Tomate Caqui", producer: "Sítio Boa Vista", unitPriceNum: 6.9, unit: "/kg", color: "#D7E8CF", qty: 2 },
         { name: "Banana Prata", producer: "Fazenda Três Irmãos", unitPriceNum: 4.2, unit: "/kg", color: "#F4E3B5", qty: 3 }
@@ -96,6 +109,9 @@ class Component extends DCLogic {
   }
   renderVals() {
     const cart = this.state.cart;
+    const hc = this.state.highContrast;
+    const big = this.state.textBig;
+
     const items = cart.map((c, i) => ({
       ...c,
       unitPrice: this.fmt(c.unitPriceNum) + " " + c.unit,
@@ -116,6 +132,24 @@ class Component extends DCLogic {
     }));
     const totalNum = cart.reduce((sum, c) => sum + c.unitPriceNum * c.qty, 0);
     const hasItems = cart.length > 0;
+
+    const bg = hc ? "#0B0B0B" : "#FAF8F3";
+    const cardBg = hc ? "#1A1A1A" : "#fff";
+    const cardBorder = hc ? "#FFFFFF" : "#E7E2D6";
+    const textColor = hc ? "#FFFFFF" : "#22301C";
+    const mutedColor = hc ? "#E5E5E5" : "#6B7465";
+    const divider = hc ? "#333333" : "#E7E2D6";
+    const qtyBg = hc ? "#1A1A1A" : "#fff";
+    const qtyFg = hc ? "#FFFFFF" : "#2F6B3C";
+    const qtyBorder = hc ? "#FFFFFF" : "#D9E3D3";
+    const bannerBg = hc ? "#1A1A1A" : "#E9F6E6";
+    const bannerBorder = hc ? "#FFFFFF" : "#BEE3B6";
+    const bannerFg = hc ? "#FFFFFF" : "#1E5C2A";
+    const bannerFg2 = hc ? "#E5E5E5" : "#2F6B3C";
+    const titleSize = big ? 18 : 15;
+    const descSize = big ? 15 : 12;
+    const totalSize = big ? 24 : 20;
+
     return {
       items,
       hasItems,
@@ -123,7 +157,20 @@ class Component extends DCLogic {
       total: this.fmt(totalNum),
       sent: this.state.sent,
       checkoutLabel: this.state.sent ? "Pedido enviado" : "Finalizar pedido pelo WhatsApp",
-      checkout: () => this.setState({ sent: true })
+      checkout: () => this.setState({ sent: true }),
+
+      bg, cardBg, cardBorder, textColor, mutedColor, divider, qtyBg, qtyFg, qtyBorder,
+      bannerBg, bannerBorder, bannerFg, bannerFg2, titleSize, descSize, totalSize,
+
+      textBig: big, highContrast: hc,
+      textBtnBg: big ? "#2F6B3C" : (hc ? "#1A1A1A" : "#fff"),
+      textBtnFg: big ? "#FAF8F3" : (hc ? "#FFFFFF" : "#4C5A45"),
+      textBtnBorder: big ? "#2F6B3C" : (hc ? "#FFFFFF" : "#D9E3D3"),
+      contrastBtnBg: hc ? "#FFFFFF" : "#fff",
+      contrastBtnFg: hc ? "#000000" : "#4C5A45",
+      contrastBtnBorder: hc ? "#FFFFFF" : "#D9E3D3",
+      toggleTextBig: () => this.setState({ textBig: !big }),
+      toggleContrast: () => this.setState({ highContrast: !hc })
     };
   }
 }
