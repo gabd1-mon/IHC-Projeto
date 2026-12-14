@@ -64,13 +64,18 @@ o carrinho de compras e os favoritos, e um slide novo sobre a Acessibilidade):
 
 **Link dos slides:** https://claude.ai/artifact/TCypvWEk2UTz6GEfVSNTjp
 
+O código-fonte de cada slide também está em
+[`apresentacao/`](./apresentacao) como referência/documentação (mesma ressalva do
+protótipo: depende do runtime da plataforma de Artifacts, não roda como site estático
+aqui).
+
 O roteiro de fala de cada parte está em
 [`relatorio/Falas_Apresentacao.md`](./relatorio/Falas_Apresentacao.md).
 
 ## Arquivo compactado do projeto
 
-Todo o conteúdo deste repositório (protótipo, relatório e este README) também está
-disponível compactado em um único arquivo:
+Todo o conteúdo deste repositório (protótipo, apresentação, relatório e este README)
+também está disponível compactado em um único arquivo:
 [`AgroConecta-Projeto-Completo.zip`](./AgroConecta-Projeto-Completo.zip).
 
 ## Equipe

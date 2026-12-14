@@ -1,0 +1,19 @@
+{
+  "v": 5,
+  "createdOnFiles": {"v": 1, "at": "2026-12-01T12:00:00Z"},
+  "lists": "css",
+  "format": {"v": 1, "shared": ["project/deck.css"]},
+  "title": "AgroConecta — Apresentação IHC",
+  "order": ["cover", "divider-gabriel", "problema", "empatia", "divider-joao", "definicao-ideacao", "divider-albino", "prototipo", "cobertura", "novas-funcionalidades", "acessibilidade", "encerramento"],
+  "sections": {
+    "s1": {"description": "Abertura", "start": "cover"},
+    "s2": {"description": "Gabriel: contexto do problema e empatia", "start": "divider-gabriel"},
+    "s3": {"description": "João Pedro: definição e ideação", "start": "divider-joao"},
+    "s4": {"description": "Albino: protótipo e encerramento", "start": "divider-albino"}
+  },
+  "faces": {
+    "rubik": {"family": "Rubik", "href": "https://fonts.googleapis.com/css2?family=Rubik:wght@400..700&family=Public+Sans:wght@400;600&display=swap"},
+    "public-sans": {"family": "Public Sans", "href": "https://fonts.googleapis.com/css2?family=Rubik:wght@400..700&family=Public+Sans:wght@400;600&display=swap"}
+  },
+  "designSystems": []
+}
