@@ -47,6 +47,23 @@ categorias, carrinho e favoritos pelo lado do comprador.
 | RNF05 | O app não deve exigir cadastro complexo nem dependência de conexão de dados constante para o produtor divulgar produtos | Implementado |
 | RNF06 | O protótipo não persiste dados entre sessões nem depende de banco de dados ou servidor (autorizado pelo enunciado da disciplina) | Implementado |
 | RNF07 | O app deve ter um local único e visível de configurações de acessibilidade: aumentar tamanho do texto, alto contraste, leitura em voz alta (compatível com leitores de tela) e linguagem simples | Implementado (nesta tela) |
+| RNF08 | O protótipo deve rodar direto no navegador, sem instalação, dentro da plataforma de Artifacts do Claude (Design Canvas) | Implementado |
+| RNF09 | O app final (fora do protótipo) deve rodar como aplicativo para **smartphone (Android e iOS)**, com layout responsivo otimizado para tela de celular — o dispositivo mais usado pelo público-alvo | Planejado |
+| RNF10 | O app deve funcionar de forma aceitável com conexão de internet instável/intermitente (comum em zona rural), sem travar nem perder dados já preenchidos | Planejado |
+
+### 3.3 Ambiente de execução
+
+- **Protótipo (Entrega 2):** navegador web, via link da plataforma de Artifacts do
+  Claude (`https://claude.ai/artifact/...`); não requer instalação, conta ou servidor
+  próprio. Funciona em desktop e também em navegador mobile, mas foi desenhado no
+  formato de tela de smartphone (390×844px).
+- **App final (fora do escopo desta entrega):** aplicativo nativo ou híbrido para
+  **Android e iOS**, já que produtores e compradores do público-alvo usam
+  predominantemente o celular (o mesmo motivo pelo qual o WhatsApp foi escolhido como
+  canal de comunicação, em vez de e-mail ou de um sistema de mensagens próprio).
+- **Backend/dados:** nesta entrega, nenhum — todo o estado é local a cada tela do
+  protótipo (RNF06). Numa versão real, seria necessário um backend simples (cadastro de
+  produtos e produtores) hospedado em nuvem, mas isso está fora do escopo da disciplina.
 
 > A tela "Acessibilidade" do protótipo (acessível pelo ícone no cabeçalho da Tela
 > Inicial, da Vitrine e do Painel do Produtor) já tem os 4 controles funcionando de
