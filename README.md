@@ -36,9 +36,11 @@ Novidades desta rodada: **carrinho de compras** (US05 — ajustar quantidade, re
 item, ver total e finalizar pedido pelo WhatsApp), **favoritos** (US06 — marcar
 produtos com ❤ na Vitrine e no Detalhe do Produto, e filtrar a vitrine só pelos
 favoritos) e uma tela de **Acessibilidade** (ícone no cabeçalho da Tela Inicial, da
-Vitrine e do Painel do Produtor) mostrando onde ficam as opções de texto maior, alto
-contraste, leitura em voz alta e linguagem simples — só o local está pronto; os
-controles ainda não ativam nada de verdade.
+Vitrine e do Painel do Produtor) com 4 opções que já funcionam de verdade *dentro
+dela*: aumentar o texto, alto contraste, linguagem simples (troca as descrições por
+versões mais curtas) e leitura em voz alta (avisa que a tela seria lida pelo leitor de
+tela do aparelho). Levar esse ajuste para as outras telas fica para uma próxima
+iteração.
 
 ## Documento de Requisitos
 

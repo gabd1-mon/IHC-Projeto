@@ -60,12 +60,18 @@ mas não tinha como reuni-los numa compra única nem voltar rápido aos que mais
 | RNF04 | Categorias e status nunca dependem só da cor — sempre com ícone e texto |
 | RNF05 | O app não deve exigir cadastro complexo nem dependência de conexão de dados constante para o produtor divulgar produtos |
 | RNF06 | O protótipo não persiste dados entre sessões nem depende de banco de dados ou servidor (autorizado pelo enunciado da disciplina) |
-| RNF07 | O app deve ter um local único e visível de configurações de acessibilidade: aumentar tamanho do texto, alto contraste, leitura em voz alta (compatível com leitores de tela) e linguagem simples |
+| RNF07 | O app deve ter um local único e visível de configurações de acessibilidade: aumentar tamanho do texto, alto contraste, leitura em voz alta (compatível com leitores de tela) e linguagem simples | Implementado (nesta tela) |
 
-> A tela "Acessibilidade" do protótipo mostra **onde** essas opções (RNF07) ficariam —
-> acessível pelo ícone no cabeçalho da Vitrine, do Painel do Produtor e da Tela Inicial —
-> mas os controles são apenas visuais (switches estáticos) nesta rodada; a ativação real
-> fica para uma próxima iteração.
+> A tela "Acessibilidade" do protótipo (acessível pelo ícone no cabeçalho da Tela
+> Inicial, da Vitrine e do Painel do Produtor) já tem os 4 controles funcionando de
+> verdade **dentro dela mesma**: "Aumentar texto" aumenta o tamanho das letras da tela,
+> "Alto contraste" troca as cores para fundo escuro/texto branco, "Linguagem simples"
+> troca as descrições por versões mais curtas, e "Leitura em voz alta" mostra um aviso
+> confirmando que a tela seria lida por um leitor de tela do aparelho (a leitura em si
+> depende do sistema operacional, não do protótipo). A limitação é de arquitetura, não de
+> escopo: cada tela do protótipo guarda seu próprio estado, então aplicar esse mesmo
+> ajuste às outras telas (Vitrine, Painel do Produtor etc.) exigiria unificá-las num só
+> fluxo com estado compartilhado — ficou registrado como próximo passo.
 
 ## 5. Escopo e limitações do protótipo
 
@@ -93,3 +99,6 @@ mas não tinha como reuni-los numa compra única nem voltar rápido aos que mais
 - Validar o carrinho e os favoritos com produtores e compradores reais.
 - Avaliar, na Avaliação 3, se o carrinho deve enviar um pedido por produtor (já que a
   entrega é combinada individualmente) em vez de um único pedido consolidado.
+- Levar o alto contraste e o texto maior da tela de Acessibilidade para o app inteiro
+  (hoje funcionam só dentro dela, por causa de como as telas do protótipo guardam estado
+  separadamente).
